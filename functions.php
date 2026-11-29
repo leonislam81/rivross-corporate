@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RIVROSS_THEME_VERSION', '1.0.51' );
+define( 'RIVROSS_THEME_VERSION', '1.0.52' );
 
 require_once get_template_directory() . '/inc/partner-logos.php';
 require_once get_template_directory() . '/inc/customizer.php';
@@ -102,11 +102,11 @@ add_action( 'after_setup_theme', 'rivross_setup' );
  * @return string
  */
 function rivross_brand_logo_markup() {
-	$url = get_template_directory_uri() . '/assets/images/brand/rivross-main-logo-transparent.png';
+	$url = get_template_directory_uri() . '/assets/images/brand/rivross-logo-transparent.svg';
 	$alt = get_bloginfo( 'name' ) . ' logo';
 
 	return '<a class="custom-logo-link" href="' . esc_url( home_url( '/' ) ) . '" rel="home" aria-label="' . esc_attr( $alt ) . '">' .
-		'<img class="custom-logo rivross-brand-logo" src="' . esc_url( $url ) . '" width="500" height="500" alt="' . esc_attr( $alt ) . '" decoding="async" fetchpriority="high" />' .
+		'<img class="custom-logo rivross-brand-logo" src="' . esc_url( $url ) . '" width="1254" height="1254" alt="' . esc_attr( $alt ) . '" decoding="async" fetchpriority="high" />' .
 		'</a>';
 }
 
@@ -754,7 +754,11 @@ function rivross_add_careers_footer_menu_item( $items, $args ) {
 	}
 	$current = is_page( 'careers' ) ? ' current-menu-item' : '';
 	$item    = '<li class="menu-item menu-item-careers' . esc_attr( $current ) . '"><a href="' . esc_url( home_url( '/careers/' ) ) . '">' . esc_html__( 'Careers', 'rivross-corporate' ) . '</a></li>';
-	$updated = preg_replace( '/(<li[^>]*>\s*<a[^>]*>\s*Contact Us\s*<\/a>\s*<\/li>)/i', $item . '$1', $items, 1 );
+	/* Keep Careers immediately before News & Media in the More Links column. */
+	$updated = preg_replace( '/(<li[^>]*>\s*<a[^>]*>\s*News\s+(?:&amp;|&)\s*Media\s*<\/a>\s*<\/li>)/i', $item . '$1', $items, 1 );
+	if ( $updated === $items ) {
+		$updated = preg_replace( '/(<li[^>]*>\s*<a[^>]*>\s*Contact Us\s*<\/a>\s*<\/li>)/i', $item . '$1', $items, 1 );
+	}
 	return $updated ? $updated : $items . $item;
 }
 add_filter( 'wp_nav_menu_items', 'rivross_add_careers_footer_menu_item', 11, 2 );
@@ -800,15 +804,85 @@ function rivross_link_projects_menu_item( $items, $args ) {
 }
 add_filter( 'wp_nav_menu_objects', 'rivross_link_projects_menu_item', 10, 2 );
 
+/**
+ * Keep the footer navigation split into the requested Quick Links and More
+ * Links columns, regardless of the order of items saved in WordPress.
+ *
+ * @param array    $items Menu items.
+ * @param stdClass $args  Menu arguments.
+ * @return array
+ */
+function rivross_shape_footer_menu( $items, $args ) {
+	if ( empty( $args->theme_location ) || 'footer' !== $args->theme_location || empty( $items ) ) {
+		return $items;
+	}
+
+	$order = array(
+		'home',
+		'our companies',
+		'services',
+		'management',
+		'about us',
+		'careers',
+		'news & media',
+		'contact us',
+	);
+	$by_title = array();
+
+	foreach ( $items as $item ) {
+		if ( ! empty( $item->menu_item_parent ) ) {
+			continue;
+		}
+
+		$title = strtolower( trim( preg_replace( '/\\s+/', ' ', wp_strip_all_tags( (string) $item->title ) ) ) );
+		if ( 'real estate' === $title || ! in_array( $title, $order, true ) || isset( $by_title[ $title ] ) ) {
+			continue;
+		}
+		$by_title[ $title ] = $item;
+	}
+
+	/* Add Careers before sorting when an older saved footer menu is missing it. */
+	if ( ! isset( $by_title['careers'] ) && isset( $by_title['contact us'] ) ) {
+		$careers                 = clone $by_title['contact us'];
+		$careers->ID             = -1101;
+		$careers->db_id          = -1101;
+		$careers->object_id      = 0;
+		$careers->object         = 'custom';
+		$careers->type           = 'custom';
+		$careers->type_label     = __( 'Custom Link', 'rivross-corporate' );
+		$careers->title          = __( 'Careers', 'rivross-corporate' );
+		$careers->url            = home_url( '/careers/' );
+		$careers->menu_item_parent = '0';
+		$careers->classes        = array( 'menu-item', 'menu-item-type-custom', 'menu-item-object-custom', 'menu-item-careers' );
+		$careers->current        = is_page( 'careers' );
+		$careers->current_item_ancestor = false;
+		$careers->current_item_parent   = false;
+		if ( $careers->current ) {
+			$careers->classes[] = 'current-menu-item';
+		}
+		$by_title['careers'] = $careers;
+	}
+
+	$ordered = array();
+	foreach ( $order as $title ) {
+		if ( isset( $by_title[ $title ] ) ) {
+			$ordered[] = $by_title[ $title ];
+		}
+	}
+
+	return $ordered;
+}
+add_filter( 'wp_nav_menu_objects', 'rivross_shape_footer_menu', 20, 2 );
+
 function rivross_footer_menu_fallback() {
 	$items = array(
 		__( 'Home', 'rivross-corporate' )          => home_url( '/' ),
-		__( 'About Us', 'rivross-corporate' )      => home_url( '/about-us/' ),
 		__( 'Our Companies', 'rivross-corporate' ) => home_url( '/our-companies/' ),
-		__( 'Real Estate', 'rivross-corporate' )     => home_url( '/real-estate/' ),
-		__( 'Management', 'rivross-corporate' )    => home_url( '/management/' ),
 		__( 'Services', 'rivross-corporate' )      => home_url( '/services/' ),
+		__( 'Management', 'rivross-corporate' )    => home_url( '/management/' ),
+		__( 'About Us', 'rivross-corporate' )      => home_url( '/about-us/' ),
 		__( 'Careers', 'rivross-corporate' )       => home_url( '/careers/' ),
+		__( 'News & Media', 'rivross-corporate' )  => home_url( '/news-media/' ),
 		__( 'Contact Us', 'rivross-corporate' )    => home_url( '/contact-us/' ),
 	);
 

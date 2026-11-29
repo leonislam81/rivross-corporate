@@ -65,7 +65,7 @@ function rivross_seo_fallback_head() {
 		return;
 	}
 
-	$logo = get_template_directory_uri() . '/assets/images/brand/rivross-main-logo-transparent.png';
+	$logo = get_template_directory_uri() . '/assets/images/brand/rivross-logo-transparent.svg';
 	$schema  = array(
 		'@context' => 'https://schema.org',
 		'@type'    => 'Organization',

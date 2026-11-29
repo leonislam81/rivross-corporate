@@ -138,8 +138,17 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 					'order'          => 'ASC',
 				)
 			);
+			// Use a curated set of matching wide visuals for the real-estate focus
+			// card so every carousel frame keeps the same composition and dimensions.
 			$real_estate_backgrounds = array();
-			if ( ! empty( $business_property_posts ) && function_exists( 'rivross_property_image_url' ) ) {
+			foreach ( range( 1, 6 ) as $generated_index ) {
+				$generated_file = sprintf( 'hero-real-estate-%02d.png', $generated_index );
+				if ( file_exists( get_theme_file_path( '/assets/images/home/hero-generated/' . $generated_file ) ) ) {
+					$real_estate_backgrounds[] = $image_uri . 'hero-generated/' . $generated_file;
+				}
+			}
+			// Keep property imagery as a safe fallback if the generated set is absent.
+			if ( empty( $real_estate_backgrounds ) && ! empty( $business_property_posts ) && function_exists( 'rivross_property_image_url' ) ) {
 				foreach ( $business_property_posts as $business_property_post ) {
 					$property_background = rivross_property_image_url( $business_property_post->ID );
 					if ( $property_background && ! in_array( $property_background, $real_estate_backgrounds, true ) ) {
