@@ -22,21 +22,24 @@ while ( have_posts() ) :
 	$gallery     = preg_split( '/\r?\n|,/', (string) rivross_property_meta( $property_id, 'gallery' ) );
 	$gallery     = array_values( array_filter( array_map( 'trim', $gallery ) ) );
 	if ( empty( $gallery ) ) { $gallery = array( $image ); }
-	$glance_lines = preg_split( '/\r?\n/', (string) rivross_property_meta( $property_id, 'at_a_glance' ) );
-	$facts = array();
-	foreach ( $glance_lines as $glance_line ) {
-		$parts = explode( '||', $glance_line, 2 );
-		if ( count( $parts ) < 2 || '' === trim( $parts[1] ) ) { continue; }
-		$label = trim( $parts[0] );
-		$icon = 'grid';
-		if ( false !== stripos( $label, 'location' ) || false !== stripos( $label, 'address' ) || false !== stripos( $label, 'facing' ) ) { $icon = 'pin'; }
-		elseif ( false !== stripos( $label, 'area' ) || false !== stripos( $label, 'size' ) || false !== stripos( $label, 'road' ) ) { $icon = 'ruler'; }
-		elseif ( false !== stripos( $label, 'parking' ) ) { $icon = 'car'; }
-		elseif ( false !== stripos( $label, 'bed' ) ) { $icon = 'bed'; }
-		elseif ( false !== stripos( $label, 'toilet' ) || false !== stripos( $label, 'bath' ) ) { $icon = 'bath'; }
-		elseif ( false !== stripos( $label, 'floor' ) || false !== stripos( $label, 'consultant' ) ) { $icon = 'building'; }
-		elseif ( false !== stripos( $label, 'status' ) ) { $icon = 'shield'; }
-		$facts[] = array( $icon, $label, trim( $parts[1] ) );
+	/* Prefer independently editable dashboard fields; retain the legacy textarea as a fallback. */
+	$facts = function_exists( 'rivross_property_structured_facts' ) ? rivross_property_structured_facts( $property_id ) : array();
+	if ( empty( $facts ) ) {
+		$glance_lines = preg_split( '/\r?\n/', (string) rivross_property_meta( $property_id, 'at_a_glance' ) );
+		foreach ( $glance_lines as $glance_line ) {
+			$parts = explode( '||', $glance_line, 2 );
+			if ( count( $parts ) < 2 || '' === trim( $parts[1] ) ) { continue; }
+			$label = trim( $parts[0] );
+			$icon = 'grid';
+			if ( false !== stripos( $label, 'location' ) || false !== stripos( $label, 'address' ) || false !== stripos( $label, 'facing' ) ) { $icon = 'pin'; }
+			elseif ( false !== stripos( $label, 'area' ) || false !== stripos( $label, 'size' ) || false !== stripos( $label, 'road' ) ) { $icon = 'ruler'; }
+			elseif ( false !== stripos( $label, 'parking' ) ) { $icon = 'car'; }
+			elseif ( false !== stripos( $label, 'bed' ) ) { $icon = 'bed'; }
+			elseif ( false !== stripos( $label, 'toilet' ) || false !== stripos( $label, 'bath' ) ) { $icon = 'bath'; }
+			elseif ( false !== stripos( $label, 'floor' ) || false !== stripos( $label, 'consultant' ) ) { $icon = 'building'; }
+			elseif ( false !== stripos( $label, 'status' ) ) { $icon = 'shield'; }
+			$facts[] = array( $icon, $label, trim( $parts[1] ) );
+		}
 	}
 	if ( empty( $facts ) ) {
 		$facts = array(

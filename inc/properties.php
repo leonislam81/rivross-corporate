@@ -50,11 +50,26 @@ add_action( 'init', 'rivross_register_property_content' );
 function rivross_property_fields() {
 	return array(
 		'location' => array( 'label' => __( 'Location', 'rivross-corporate' ), 'type' => 'text' ),
+		'address' => array( 'label' => __( 'Address', 'rivross-corporate' ), 'type' => 'text' ),
 		'developer' => array( 'label' => __( 'Developer', 'rivross-corporate' ), 'type' => 'text' ),
 		'type' => array( 'label' => __( 'Property Type Label', 'rivross-corporate' ), 'type' => 'text' ),
+		'land_area' => array( 'label' => __( 'Land Area', 'rivross-corporate' ), 'type' => 'text' ),
+		'structural_consultant' => array( 'label' => __( 'Structural, Facade & MEP Consultant', 'rivross-corporate' ), 'type' => 'text' ),
+		'facing' => array( 'label' => __( 'Facing of the Land', 'rivross-corporate' ), 'type' => 'text' ),
+		'front_roads' => array( 'label' => __( 'Front Roads', 'rivross-corporate' ), 'type' => 'text' ),
+		'basement' => array( 'label' => __( 'Number of Basement', 'rivross-corporate' ), 'type' => 'text' ),
+		'rajuk_approval' => array( 'label' => __( 'Rajuk Approval Number', 'rivross-corporate' ), 'type' => 'text' ),
+		'architectural_consultant' => array( 'label' => __( 'Architectural Consultant', 'rivross-corporate' ), 'type' => 'text' ),
+		'fire_design_consultant' => array( 'label' => __( 'Fire Design Consultant', 'rivross-corporate' ), 'type' => 'text' ),
+		'floors' => array( 'label' => __( 'Number of Floors', 'rivross-corporate' ), 'type' => 'text' ),
 		'size' => array( 'label' => __( 'Size / Area', 'rivross-corporate' ), 'type' => 'text' ),
 		'bedrooms' => array( 'label' => __( 'Bedrooms', 'rivross-corporate' ), 'type' => 'text' ),
+		'drawing' => array( 'label' => __( 'Number of Drawing', 'rivross-corporate' ), 'type' => 'text' ),
+		'dining' => array( 'label' => __( 'Number of Dining', 'rivross-corporate' ), 'type' => 'text' ),
+		'kitchen' => array( 'label' => __( 'Number of Kitchen', 'rivross-corporate' ), 'type' => 'text' ),
 		'bathrooms' => array( 'label' => __( 'Bathrooms', 'rivross-corporate' ), 'type' => 'text' ),
+		'balcony' => array( 'label' => __( 'Number of Balcony', 'rivross-corporate' ), 'type' => 'text' ),
+		'units' => array( 'label' => __( 'Number of Unit', 'rivross-corporate' ), 'type' => 'text' ),
 		'parking' => array( 'label' => __( 'Parking', 'rivross-corporate' ), 'type' => 'text' ),
 		'status' => array( 'label' => __( 'Project Status', 'rivross-corporate' ), 'type' => 'select', 'options' => array( 'Ongoing', 'Upcoming', 'Completed', 'Ready', 'Handover' ) ),
 		'price' => array( 'label' => __( 'Price', 'rivross-corporate' ), 'type' => 'text' ),
@@ -81,6 +96,49 @@ function rivross_property_meta( $property_id, $field, $default = '' ) {
 	return '' !== $value ? $value : $default;
 }
 
+/**
+ * Structured facts shown on the property details page.
+ *
+ * These fields intentionally mirror the information supplied by the partner
+ * portfolio, while keeping every value editable from the Property Details box.
+ *
+ * @param int $property_id Property post ID.
+ * @return array
+ */
+function rivross_property_structured_facts( $property_id ) {
+	$fields = array(
+		'land_area'              => array( 'icon' => 'ruler', 'label' => __( 'Land Area', 'rivross-corporate' ) ),
+		'structural_consultant'  => array( 'icon' => 'building', 'label' => __( 'Structural, Facade & MEP Consultant', 'rivross-corporate' ) ),
+		'facing'                 => array( 'icon' => 'pin', 'label' => __( 'Facing of the Land', 'rivross-corporate' ) ),
+		'front_roads'            => array( 'icon' => 'ruler', 'label' => __( 'Front Roads', 'rivross-corporate' ) ),
+		'basement'               => array( 'icon' => 'building', 'label' => __( 'Number of Basement', 'rivross-corporate' ) ),
+		'rajuk_approval'         => array( 'icon' => 'grid', 'label' => __( 'Rajuk Approval Number', 'rivross-corporate' ) ),
+		'architectural_consultant' => array( 'icon' => 'building', 'label' => __( 'Architectural Consultant', 'rivross-corporate' ) ),
+		'fire_design_consultant' => array( 'icon' => 'building', 'label' => __( 'Fire Design Consultant', 'rivross-corporate' ) ),
+		'floors'                 => array( 'icon' => 'building', 'label' => __( 'Number of Floors', 'rivross-corporate' ) ),
+		'size'                   => array( 'icon' => 'ruler', 'label' => __( 'Size of Units', 'rivross-corporate' ) ),
+		'parking'                => array( 'icon' => 'car', 'label' => __( 'Number of Car Parking', 'rivross-corporate' ) ),
+		'status'                 => array( 'icon' => 'shield', 'label' => __( 'STATUS', 'rivross-corporate' ) ),
+		'address'                => array( 'icon' => 'pin', 'label' => __( 'ADDRESS', 'rivross-corporate' ) ),
+		'bedrooms'               => array( 'icon' => 'bed', 'label' => __( 'Number Of Bed Room', 'rivross-corporate' ) ),
+		'drawing'                => array( 'icon' => 'grid', 'label' => __( 'Number Of Drawing', 'rivross-corporate' ) ),
+		'dining'                 => array( 'icon' => 'grid', 'label' => __( 'Number Of Dining', 'rivross-corporate' ) ),
+		'kitchen'                => array( 'icon' => 'grid', 'label' => __( 'Number Of Kitchen', 'rivross-corporate' ) ),
+		'bathrooms'              => array( 'icon' => 'bath', 'label' => __( 'Number Of Toilet', 'rivross-corporate' ) ),
+		'balcony'                => array( 'icon' => 'grid', 'label' => __( 'Number Of Balcony', 'rivross-corporate' ) ),
+		'units'                  => array( 'icon' => 'grid', 'label' => __( 'Number Of Unit', 'rivross-corporate' ) ),
+	);
+	$facts = array();
+	foreach ( $fields as $key => $field ) {
+		$value = rivross_property_meta( $property_id, $key );
+		if ( '' === trim( (string) $value ) ) {
+			continue;
+		}
+		$facts[] = array( $field['icon'], $field['label'], $value );
+	}
+	return $facts;
+}
+
 function rivross_property_image_url( $property_id ) {
 	$image = get_the_post_thumbnail_url( $property_id, 'large' );
 	if ( $image ) { return $image; }
@@ -96,7 +154,7 @@ add_action( 'add_meta_boxes', 'rivross_property_meta_box' );
 function rivross_render_property_meta_box( $post ) {
 	wp_nonce_field( 'rivross_save_property', 'rivross_property_nonce' );
 	$fields = rivross_property_fields();
-	echo '<p class="description">' . esc_html__( 'These fields power the property cards, filters and individual details page. Use the Featured Image panel for the primary image, or use the image buttons below to choose from the Media Library or upload new images. Gallery images stay one URL per line.', 'rivross-corporate' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'These fields power the property cards, filters and individual details page. The overview fields below control every fact shown on the details page. Use the Featured Image panel for the primary image, or use the image buttons below to choose from the Media Library or upload new images. Gallery images stay one URL per line.', 'rivross-corporate' ) . '</p>';
 	echo '<table class="form-table"><tbody>';
 	foreach ( $fields as $key => $field ) {
 		$value = rivross_property_meta( $post->ID, $key );
@@ -303,11 +361,26 @@ function rivross_import_partner_properties() {
 		}
 		$meta = array(
 			'location' => $location,
+			'address' => rivross_partner_fact_value( $facts, 'ADDRESS', $location ),
 			'developer' => 'Principal Group',
 			'type' => $type,
+			'land_area' => rivross_partner_fact_value( $facts, 'Land Area' ),
+			'structural_consultant' => rivross_partner_fact_value( $facts, 'Structural, Facade & MEP Consultant' ),
+			'facing' => rivross_partner_fact_value( $facts, 'Facing of the Land' ),
+			'front_roads' => rivross_partner_fact_value( $facts, 'Front Roads' ),
+			'basement' => rivross_partner_fact_value( $facts, 'Number of Basement' ),
+			'rajuk_approval' => rivross_partner_fact_value( $facts, 'Rajuk Approval Number' ),
+			'architectural_consultant' => rivross_partner_fact_value( $facts, 'Architectural Consultant' ),
+			'fire_design_consultant' => rivross_partner_fact_value( $facts, 'Fire Design Consultant' ),
+			'floors' => rivross_partner_fact_value( $facts, 'Number of Floors' ),
 			'size' => $size,
 			'bedrooms' => $bedrooms,
+			'drawing' => rivross_partner_fact_value( $facts, 'Number Of Drawing' ),
+			'dining' => rivross_partner_fact_value( $facts, 'Number Of Dinning' ),
+			'kitchen' => rivross_partner_fact_value( $facts, 'Number Of Kitchen' ),
 			'bathrooms' => $bathrooms,
+			'balcony' => rivross_partner_fact_value( $facts, 'Number Of Balcony' ),
+			'units' => rivross_partner_fact_value( $facts, 'Number Of Unit' ),
 			'parking' => $parking,
 			'status' => $status,
 			'price' => 'Price on request',
@@ -342,6 +415,74 @@ function rivross_import_partner_properties() {
 	update_option( 'rivross_partner_properties_imported', '2' );
 }
 add_action( 'init', 'rivross_import_partner_properties', 35 );
+
+/**
+ * Move imported At-a-Glance lines into the editable structured fields once.
+ * Older properties keep their original textarea as a fallback, but after this
+ * migration each overview value can be edited independently in the dashboard.
+ */
+function rivross_migrate_property_fact_fields() {
+	if ( '4' === (string) get_option( 'rivross_property_fact_fields_migrated' ) ) {
+		return;
+	}
+	$property_ids = get_posts(
+		array(
+			'post_type'      => 'rivross_property',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+		)
+	);
+	$aliases = array(
+		'address'                => array( 'address' ),
+		'land_area'              => array( 'land area' ),
+		'structural_consultant'  => array( 'structural facade mep consultant' ),
+		'facing'                 => array( 'facing of the land' ),
+		'front_roads'            => array( 'front roads' ),
+		'basement'               => array( 'number of basement' ),
+		'rajuk_approval'         => array( 'rajuk approval number' ),
+		'architectural_consultant' => array( 'architectural consultant' ),
+		'fire_design_consultant' => array( 'fire design consultant' ),
+		'floors'                 => array( 'number of floors' ),
+		'size'                   => array( 'size of units' ),
+		'parking'                => array( 'number of car parking' ),
+		'status'                 => array( 'status' ),
+		'bedrooms'               => array( 'number of bed room', 'number of bedroom' ),
+		'drawing'                => array( 'number of drawing' ),
+		'dining'                 => array( 'number of dinning', 'number of dining' ),
+		'kitchen'                => array( 'number of kitchen' ),
+		'bathrooms'              => array( 'number of toilet', 'number of bathroom' ),
+		'balcony'                => array( 'number of balcony' ),
+		'units'                  => array( 'number of unit' ),
+	);
+	foreach ( $property_ids as $property_id ) {
+		$lines = preg_split( '/\r?\n/', (string) rivross_property_meta( $property_id, 'at_a_glance' ) );
+		$parsed = array();
+		foreach ( $lines as $line ) {
+			$parts = explode( '||', $line, 2 );
+			if ( count( $parts ) < 2 || '' === trim( $parts[1] ) ) {
+				continue;
+			}
+			$title = strtolower( trim( preg_replace( '/[^a-z0-9]+/', ' ', strtolower( $parts[0] ) ) ) );
+			$parsed[ $title ] = sanitize_text_field( $parts[1] );
+		}
+		foreach ( $aliases as $field => $field_aliases ) {
+			if ( '' !== rivross_property_meta( $property_id, $field ) ) {
+				continue;
+			}
+			foreach ( $parsed as $title => $value ) {
+				foreach ( $field_aliases as $alias ) {
+					if ( false !== strpos( $title, $alias ) ) {
+						update_post_meta( $property_id, '_rivross_property_' . $field, $value );
+						break 2;
+					}
+				}
+			}
+		}
+	}
+	update_option( 'rivross_property_fact_fields_migrated', '4' );
+}
+add_action( 'init', 'rivross_migrate_property_fact_fields', 36 );
 
 function rivross_property_flush_rewrite_rules() {
 	rivross_register_property_content();
