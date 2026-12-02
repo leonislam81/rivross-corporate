@@ -377,7 +377,7 @@ function rivross_customize_register( $wp_customize ) {
 
 	$maintenance_copy_fields = array(
 		'rivross_maintenance_uc_status'        => array( 'Under Construction', __( 'Under Construction Status Label', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_maintenance_uc_eyebrow'       => array( 'RIVROSS Company Limited', __( 'Under Construction Eyebrow', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
+		'rivross_maintenance_uc_eyebrow'       => array( 'RIVROSS GROUP', __( 'Under Construction Eyebrow', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_maintenance_uc_heading_1'      => array( 'Under', __( 'Under Construction Heading 1', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_maintenance_uc_heading_2'      => array( 'Construction', __( 'Under Construction Heading 2', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_maintenance_uc_description'   => array( 'We’re building something exceptional. Our new website is coming soon. Please check back shortly.', __( 'Under Construction Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
@@ -422,10 +422,10 @@ function rivross_customize_register( $wp_customize ) {
 	);
 
 	$home_fields = array(
-		'rivross_home_hero_kicker'        => array( 'RIVROSS Company Limited', __( 'Hero Kicker', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
+		'rivross_home_hero_kicker'        => array( 'RIVROSS GROUP', __( 'Hero Kicker', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_home_hero_line_1'        => array( 'Building Businesses.', __( 'Hero Heading Line 1', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_home_hero_line_2'        => array( 'Creating Opportunities.', __( 'Hero Heading Line 2', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_home_hero_description'  => array( 'RIVROSS Company Limited is a diversified business organization operating across Real Estate, Travel & Tourism, Tea Business and future business ventures.', __( 'Hero Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
+		'rivross_home_hero_description'  => array( 'RIVROSS GROUP is a diversified business organization operating across Real Estate, Travel & Tourism, Tea Business and future business ventures.', __( 'Hero Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
 		'rivross_home_hero_primary_label' => array( 'Explore Our Businesses', __( 'Primary Button Label', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_home_hero_secondary_label' => array( 'Contact Us', __( 'Secondary Button Label', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 	);
@@ -490,7 +490,7 @@ function rivross_customize_register( $wp_customize ) {
 	$about_fields = array(
 		'rivross_home_about_eyebrow'     => array( 'Who We Are', __( 'About Eyebrow', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_home_about_title'       => array( 'About RIVROSS', __( 'About Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_home_about_description' => array( 'RIVROSS Company Limited is a dynamic and forward-thinking organization committed to delivering value through multiple business sectors. Our goal is to create sustainable growth, professional service and long-term partnerships.', __( 'About Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
+		'rivross_home_about_description' => array( 'RIVROSS GROUP is a dynamic and forward-thinking organization committed to delivering value through multiple business sectors. Our goal is to create sustainable growth, professional service and long-term partnerships.', __( 'About Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
 		'rivross_home_about_button_label' => array( 'Read More About Us', __( 'About Button Label', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_home_about_button_url'   => array( '#about', __( 'About Button URL', 'rivross-corporate' ), 'url', 'esc_url_raw' ),
 	);
@@ -576,7 +576,7 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_home_showcase',
 		array(
 			'title'       => __( 'Home — Showcase & Partners', 'rivross-corporate' ),
-		'description' => __( 'Edit the showcase headings and view-all links. Five polished demo logos are added to the Media Library automatically; replace them with your official partner images from the Media Library. Empty slots stay hidden. Property and service cards automatically show the latest published entries from their dashboards.', 'rivross-corporate' ),
+		'description' => __( 'Edit the showcase headings and view-all links. Six partner logos are available in the Media Library. Empty slots stay hidden. Property and service cards automatically show the latest published entries from their dashboards.', 'rivross-corporate' ),
 			'panel'       => 'rivross_theme_settings',
 			'priority'    => 40,
 		)
@@ -596,7 +596,7 @@ function rivross_customize_register( $wp_customize ) {
 		rivross_add_theme_control( $wp_customize, $setting_id, $field[0], $field[1], 'rivross_home_showcase', $field[2], $field[3] );
 	}
 
-	/* Partner logos are selected from the Media Library. The first five slots
+	/* Partner logos are selected from the Media Library. The first six slots
 	 * start with bundled demo marks and can be replaced with official logos. */
 	$partner_logo_defaults = rivross_get_partner_logo_default_urls();
 	rivross_add_theme_control(
@@ -608,7 +608,7 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_partner_gallery',
 		'rivross_sanitize_partner_logo_gallery',
 		array(
-			'description' => __( 'Choose multiple logo images in one gallery action. The selected order becomes Partner 1, Partner 2, Partner 3 and so on. Five demo marks are already available in the Media Library and ready to replace.', 'rivross-corporate' ),
+			'description' => __( 'Choose multiple logo images in one gallery action. The selected order becomes Partner 1, Partner 2, Partner 3 and so on. Six partner marks are already available in the Media Library.', 'rivross-corporate' ),
 			'priority'    => 20,
 		)
 	);
@@ -787,7 +787,7 @@ function rivross_customize_register( $wp_customize ) {
 	$about_intro_fields = array(
 		'rivross_about_intro_eyebrow'       => array( 'Who We Are', __( 'Intro Eyebrow', 'rivross-corporate' ) ),
 		'rivross_about_intro_title'         => array( "Building Businesses.\nCreating Opportunities.", __( 'Intro Title', 'rivross-corporate' ) ),
-	'rivross_about_intro_paragraph_1'   => array( 'RIVROSS Company Limited is a real estate-focused organization delivering property development, sales, investment and building services.', __( 'Intro Paragraph 1', 'rivross-corporate' ) ),
+	'rivross_about_intro_paragraph_1'   => array( 'RIVROSS GROUP brings together real estate, building services, and travel & tourism. We support property development and investment, practical building solutions, and journeys planned with care.', __( 'Intro Paragraph 1', 'rivross-corporate' ) ),
 		'rivross_about_intro_paragraph_2'   => array( 'Our goal is to deliver sustainable growth, professional service and long-term partnerships while creating value for our clients, partners and the communities we serve.', __( 'Intro Paragraph 2', 'rivross-corporate' ) ),
 		'rivross_about_intro_button_label'  => array( 'Download Corporate Profile', __( 'Intro Button Label', 'rivross-corporate' ) ),
 		'rivross_about_intro_button_url'    => array( '#contact', __( 'Intro Button URL', 'rivross-corporate' ) ),
@@ -836,7 +836,7 @@ function rivross_customize_register( $wp_customize ) {
 	rivross_add_theme_control( $wp_customize, 'rivross_about_journey_title', 'Milestones of Growth', __( 'Journey Title', 'rivross-corporate' ), 'rivross_about_page' );
 
 	$about_journey = array(
-		array( 'building', '2010', 'Foundation', 'RIVROSS Company Limited was founded with a vision to build lasting value.' ),
+		array( 'building', '2010', 'Foundation', 'RIVROSS GROUP was founded with a vision to build lasting value.' ),
 		array( 'handshake', '2012', 'First Partnerships', 'Established strategic partnerships and expanded our business network.' ),
 		array( 'building', '2015', 'Real Estate Growth', 'Expanded our real estate development, sales and investment capabilities.' ),
 		array( 'ruler', '2018', 'Service Expansion', 'Added building services to support complete property and project needs.' ),
@@ -884,7 +884,7 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_companies_breadcrumb_page'  => array( 'Our Companies', __( 'Breadcrumb Page Label', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_companies_hero_line_1'      => array( 'Our', __( 'Hero Heading Line 1', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_companies_hero_line_2'      => array( 'Companies', __( 'Hero Heading Line 2', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_companies_hero_description' => array( 'RIVROSS Company Limited operates through diverse business verticals, each committed to excellence and driven by our core values.', __( 'Hero Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
+		'rivross_companies_hero_description' => array( 'RIVROSS GROUP operates through diverse business verticals, each committed to excellence and driven by our core values.', __( 'Hero Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
 		'rivross_companies_intro_eyebrow'    => array( 'Diversified Businesses', __( 'Intro Eyebrow', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_companies_intro_title'      => array( 'One Vision. Multiple Businesses.', __( 'Intro Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_companies_intro_description' => array( 'Our diverse business portfolio allows us to create value across industries and deliver sustainable growth for our clients, partners and communities.', __( 'Intro Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
@@ -1300,7 +1300,7 @@ function rivross_customize_register( $wp_customize ) {
 	);
 
 	$inner_page_fields = array(
-		'rivross_inner_page_title'    => array( 'RIVROSS Company Limited', __( 'Inner Page Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
+		'rivross_inner_page_title'    => array( 'RIVROSS GROUP', __( 'Inner Page Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_inner_page_subtitle' => array( 'Building Businesses. Creating Opportunities.', __( 'Inner Page Subtitle', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
 	);
 
@@ -1672,7 +1672,7 @@ function rivross_customize_register( $wp_customize ) {
 	$footer_copy_fields = array(
 		'rivross_footer_cta_eyebrow'        => array( 'Connect with RIVROSS', __( 'CTA Eyebrow', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_footer_cta_title'          => array( 'Looking for a business opportunity or professional service?', __( 'CTA Title', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
-		'rivross_footer_cta_description'    => array( 'Connect with RIVROSS Company Limited today.', __( 'CTA Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
+		'rivross_footer_cta_description'    => array( 'Connect with RIVROSS GROUP today.', __( 'CTA Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
 		'rivross_footer_cta_primary_label'  => array( 'Send an Inquiry', __( 'CTA Primary Button Label', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_footer_cta_primary_url'    => array( '#contact', __( 'CTA Primary Button URL', 'rivross-corporate' ), 'url', 'esc_url_raw' ),
 		'rivross_footer_cta_secondary_label' => array( 'Contact Us', __( 'CTA Secondary Button Label', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
@@ -1682,7 +1682,7 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_footer_contact_title'       => array( 'Contact Information', __( 'Contact Heading', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_footer_legal_title'        => array( 'Legal', __( 'Legal Heading', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_footer_hours'               => array( 'Saturday - Thursday | 10:00 AM - 07:00 PM', __( 'Opening Hours', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_footer_copyright'           => array( 'RIVROSS Company Limited. All Rights Reserved.', __( 'Copyright Text', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
+		'rivross_footer_copyright'           => array( 'RIVROSS GROUP. All Rights Reserved.', __( 'Copyright Text', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_footer_bottom_note'         => array( 'Designed with Excellence for a Better Tomorrow', __( 'Footer Bottom Note', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 	);
 
@@ -1693,6 +1693,7 @@ function rivross_customize_register( $wp_customize ) {
 
 	$footer_business_defaults = array(
 		array( 'Real Estate', home_url( '/real-estate/' ) ),
+		array( 'Travel & Tourism', home_url( '/travel-tourism/' ) ),
 	);
 	foreach ( $footer_business_defaults as $index => $business ) {
 		$number = $index + 1;

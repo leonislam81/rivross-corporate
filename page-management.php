@@ -104,7 +104,7 @@ $cta_secondary_url = get_theme_mod( 'rivross_management_cta_secondary_url', home
 						<div class="management-leader-card__body">
 							<h3><?php echo esc_html( $name ); ?></h3>
 							<span class="management-leader-card__role"><?php echo esc_html( $role ); ?></span>
-							<p><?php echo esc_html( $description ); ?></p>
+							<?php if ( '' !== trim( (string) $description ) ) : ?><p><?php echo esc_html( $description ); ?></p><?php endif; ?>
 							<?php echo rivross_leadership_social_links( $socials, $name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</div>
 					</article>

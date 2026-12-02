@@ -25,10 +25,10 @@ if ( false !== strpos( (string) $hero_image, 'hero-city-v2' ) ) {
 	$hero_image = $hero_default_image;
 }
 $hero_fallback = array(
-	'kicker'          => get_theme_mod( 'rivross_home_hero_kicker', __( 'RIVROSS Company Limited', 'rivross-corporate' ) ),
+	'kicker'          => get_theme_mod( 'rivross_home_hero_kicker', __( 'RIVROSS GROUP', 'rivross-corporate' ) ),
 	'line_1'          => get_theme_mod( 'rivross_home_hero_line_1', __( 'Building Businesses.', 'rivross-corporate' ) ),
 	'line_2'          => get_theme_mod( 'rivross_home_hero_line_2', __( 'Creating Opportunities.', 'rivross-corporate' ) ),
-	'description'     => get_theme_mod( 'rivross_home_hero_description', __( 'RIVROSS Company Limited is a diversified business organization operating across Real Estate, Travel & Tourism, Tea Business and future business ventures.', 'rivross-corporate' ) ),
+	'description'     => get_theme_mod( 'rivross_home_hero_description', __( 'RIVROSS GROUP is a diversified business organization operating across Real Estate, Travel & Tourism, Tea Business and future business ventures.', 'rivross-corporate' ) ),
 	'primary_label'   => get_theme_mod( 'rivross_home_hero_primary_label', __( 'Explore Our Businesses', 'rivross-corporate' ) ),
 	'primary_url'     => get_theme_mod( 'rivross_home_hero_primary_url', '#businesses' ),
 	'secondary_label' => get_theme_mod( 'rivross_home_hero_secondary_label', __( 'Contact Us', 'rivross-corporate' ) ),
@@ -55,7 +55,7 @@ $hero_slide_count       = count( $hero_slides );
 
 $about_eyebrow       = get_theme_mod( 'rivross_home_about_eyebrow', __( 'Who We Are', 'rivross-corporate' ) );
 $about_title         = get_theme_mod( 'rivross_home_about_title', __( 'About RIVROSS', 'rivross-corporate' ) );
-$about_description   = get_theme_mod( 'rivross_home_about_description', __( 'RIVROSS Company Limited is a dynamic and forward-thinking organization committed to delivering value through multiple business sectors. Our goal is to create sustainable growth, professional service and long-term partnerships.', 'rivross-corporate' ) );
+$about_description   = get_theme_mod( 'rivross_home_about_description', __( 'RIVROSS GROUP is a dynamic and forward-thinking organization committed to delivering value through multiple business sectors. Our goal is to create sustainable growth, professional service and long-term partnerships.', 'rivross-corporate' ) );
 $about_button_label  = get_theme_mod( 'rivross_home_about_button_label', __( 'Read More About Us', 'rivross-corporate' ) );
 $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' );
 ?>
@@ -126,7 +126,7 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 
 <section id="businesses" class="home-businesses home-businesses--real-estate home-section home-section--surface">
 	<div class="rivross-container rivross-container--wide">
-		<div class="business-grid business-grid--single">
+		<div class="business-grid business-grid--paired">
 			<?php
 			$business_property_posts       = get_posts(
 				array(
@@ -156,10 +156,42 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 					}
 				}
 			}
-			// The homepage currently presents RIVROSS as a real-estate-focused company.
-			// Keep the other business pages available elsewhere, but do not promote them in this section.
+			// Feature the two active business areas with the same editable card structure.
 			$businesses = array(
-				array( 'type' => 'real-estate', 'settings' => 1, 'image' => 'business-real-estate.png', 'icon' => 'building', 'title' => 'Real Estate', 'description' => 'Property development, sales, investment opportunities and project marketing.', 'button_label' => 'Explore Real Estate', 'button_url' => home_url( '/real-estate/' ) ),
+				array(
+					'type'          => 'real-estate',
+					'settings'      => 1,
+					'image'         => 'business-real-estate.png',
+					'icon'          => 'building',
+					'title'         => 'Real Estate',
+					'heading'       => __( 'Real estate, thoughtfully developed.', 'rivross-corporate' ),
+					'description'   => 'Property development, sales, investment opportunities and project marketing.',
+					'highlight_label' => __( 'Real estate capabilities', 'rivross-corporate' ),
+					'highlights'    => array(
+						array( 'building', __( 'Property Development', 'rivross-corporate' ) ),
+						array( 'chart', __( 'Investment Opportunities', 'rivross-corporate' ) ),
+						array( 'target', __( 'Project Marketing', 'rivross-corporate' ) ),
+					),
+					'button_label'  => 'Explore Real Estate',
+					'button_url'    => home_url( '/real-estate/' ),
+				),
+				array(
+					'type'          => 'travel-tourism',
+					'settings'      => 2,
+					'image'         => 'business-travel.png',
+					'icon'          => 'plane',
+					'title'         => 'Travel & Tourism',
+					'heading'       => __( 'Travel, thoughtfully planned.', 'rivross-corporate' ),
+					'description'   => 'From flight bookings to curated holidays and Hajj & Umrah, we make every journey easier.',
+					'highlight_label' => __( 'Travel services', 'rivross-corporate' ),
+					'highlights'    => array(
+						array( 'plane', __( 'Air Ticketing', 'rivross-corporate' ) ),
+						array( 'building', __( 'Hotel & Tour Booking', 'rivross-corporate' ) ),
+						array( 'kaaba', __( 'Hajj & Umrah', 'rivross-corporate' ) ),
+					),
+					'button_label'  => 'Explore Travel & Tourism',
+					'button_url'    => home_url( '/travel-tourism/' ),
+				),
 			);
 			foreach ( $businesses as $business ) :
 				$type     = $business['type'];
@@ -173,12 +205,6 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 				$description   = get_theme_mod( 'rivross_home_business_' . $number . '_description', $business['description'] );
 				$button_label  = get_theme_mod( 'rivross_home_business_' . $number . '_button_label', $business['button_label'] );
 				$button_url    = get_theme_mod( 'rivross_home_business_' . $number . '_button_url', $business['button_url'] );
-				$travel_motion_enabled = false;
-				$travel_image_path = (string) wp_parse_url( $card_image, PHP_URL_PATH );
-				if ( 'travel' === $type && 'business-travel.png' === wp_basename( $travel_image_path ) ) {
-					$card_image            = $image_uri . 'business-travel-static.png';
-					$travel_motion_enabled = true;
-				}
 				$business_class = 'business-card business-card--' . $type;
 				$real_estate_carousel = 'real-estate' === $type && count( $real_estate_backgrounds ) > 1;
 				?>
@@ -187,12 +213,6 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 						<span class="business-card__media business-card__media--primary" aria-hidden="true"></span>
 						<span class="business-card__media business-card__media--secondary" aria-hidden="true"></span>
 					<?php endif; ?>
-					<?php if ( $travel_motion_enabled ) : ?>
-						<span class="business-card__cloud business-card__cloud--one" aria-hidden="true"></span>
-						<span class="business-card__cloud business-card__cloud--two" aria-hidden="true"></span>
-						<span class="business-card__cloud business-card__cloud--three" aria-hidden="true"></span>
-						<img class="business-card__plane" src="<?php echo esc_url( $image_uri . 'business-travel-plane.png' ); ?>" alt="" aria-hidden="true" loading="lazy">
-					<?php endif; ?>
 					<?php if ( 'tea' === $type ) : ?>
 						<span class="business-card__mist business-card__mist--one" aria-hidden="true"></span>
 						<span class="business-card__mist business-card__mist--two" aria-hidden="true"></span>
@@ -200,12 +220,12 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 					<?php endif; ?>
 					<div class="business-card__content">
 						<span class="business-card__eyebrow"><?php echo esc_html( $title ); ?></span>
-						<h3><?php esc_html_e( 'Real estate, thoughtfully developed.', 'rivross-corporate' ); ?></h3>
+						<h3><?php echo esc_html( $business['heading'] ); ?></h3>
 						<p><?php echo esc_html( $description ); ?></p>
-						<ul class="business-card__highlights" aria-label="<?php esc_attr_e( 'Real estate capabilities', 'rivross-corporate' ); ?>">
-							<li><?php echo rivross_icon( 'building' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php esc_html_e( 'Property Development', 'rivross-corporate' ); ?></span></li>
-							<li><?php echo rivross_icon( 'chart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php esc_html_e( 'Investment Opportunities', 'rivross-corporate' ); ?></span></li>
-							<li><?php echo rivross_icon( 'target' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php esc_html_e( 'Project Marketing', 'rivross-corporate' ); ?></span></li>
+						<ul class="business-card__highlights" aria-label="<?php echo esc_attr( $business['highlight_label'] ); ?>">
+							<?php foreach ( $business['highlights'] as $highlight ) : ?>
+								<li><?php echo rivross_icon( $highlight[0] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $highlight[1] ); ?></span></li>
+							<?php endforeach; ?>
 						</ul>
 						<a href="<?php echo esc_url( rivross_theme_link( $button_url ) ); ?>"><?php echo esc_html( $button_label ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					</div>
@@ -393,6 +413,7 @@ $service_descriptions = array(
 			$partners_carousel_tablet   = 4;
 			$partners_carousel_mobile   = 2;
 			$partner_logo_defaults       = rivross_get_partner_logo_default_urls();
+			$partner_logo_alt_names     = array( 'Delstone Homes Ltd', 'Europa Group', 'Principal Group', 'Sky Holidays', 'RAK Ceramics', 'CleanTech Bangladesh' );
 			$partner_logos        = array();
 			$partner_gallery_mod  = get_theme_mod( 'rivross_home_partner_logo_gallery', null );
 			if ( null !== $partner_gallery_mod ) {
@@ -406,7 +427,7 @@ $service_descriptions = array(
 						if ( '' !== $partner_logo ) {
 							$partner_logos[] = array(
 								'url' => $partner_logo,
-								'alt' => sprintf( __( 'RIVROSS Partner %d logo', 'rivross-corporate' ), $partner_index + 1 ),
+								'alt' => isset( $partner_logo_alt_names[ $partner_index ] ) ? sprintf( __( '%s logo', 'rivross-corporate' ), $partner_logo_alt_names[ $partner_index ] ) : sprintf( __( 'RIVROSS Partner %d logo', 'rivross-corporate' ), $partner_index + 1 ),
 							);
 						}
 					}
@@ -419,7 +440,7 @@ $service_descriptions = array(
 					if ( '' !== $partner_logo ) {
 						$partner_logos[] = array(
 							'url' => $partner_logo,
-							'alt' => sprintf( __( 'RIVROSS Partner %d logo', 'rivross-corporate' ), $partner_index ),
+							'alt' => isset( $partner_logo_alt_names[ $partner_index - 1 ] ) ? sprintf( __( '%s logo', 'rivross-corporate' ), $partner_logo_alt_names[ $partner_index - 1 ] ) : sprintf( __( 'RIVROSS Partner %d logo', 'rivross-corporate' ), $partner_index ),
 						);
 					}
 				}

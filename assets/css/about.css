@@ -364,11 +364,11 @@
 }
 
 .about-leader { overflow: hidden; }
-.about-leader img { display: block; width: 100%; aspect-ratio: 0.95; object-fit: cover; object-position: top center; }
+.about-leader img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
 .about-leader__body { padding: 0.8rem 0.85rem 1rem; }
 .about-leader h3 { margin: 0 0 0.35rem; color: var(--rivross-color-white); font-family: var(--rivross-font-body); font-size: 0.78rem; font-weight: 700; }
 .about-leader__role { display: block; margin-bottom: 0.55rem; color: var(--rivross-color-gold-light); font-size: 0.66rem; }
-.about-leader p { min-height: 54px; margin: 0 0 0.65rem; color: rgba(255, 255, 255, 0.7); font-size: 0.65rem; line-height: 1.55; }
+.about-leader p { margin: 0 0 0.65rem; color: rgba(255, 255, 255, 0.7); font-size: 0.65rem; line-height: 1.55; }
 .about-leader a { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.68rem; font-weight: 700; }
 .about-leader a .rivross-icon { width: 0.85rem; height: 0.85rem; flex: 0 0 auto; }
 .about-leader .rivross-leader-socials { width: 100%; justify-content: center; margin-top: 0.7rem; }

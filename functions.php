@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RIVROSS_THEME_VERSION', '1.0.53' );
+define( 'RIVROSS_THEME_VERSION', '1.0.54' );
 
 require_once get_template_directory() . '/inc/partner-logos.php';
 require_once get_template_directory() . '/inc/customizer.php';
@@ -613,7 +613,7 @@ function rivross_primary_menu_fallback() {
 }
 
 /**
- * Keep only the Real Estate page beneath Our Companies in a saved WordPress menu.
+ * Keep the Real Estate and Travel & Tourism pages beneath Our Companies in a saved WordPress menu.
  *
  * @param array    $items Menu items.
  * @param stdClass $args  Menu arguments.
@@ -626,17 +626,22 @@ function rivross_prepare_companies_submenu( $items, $args ) {
 
 	$parent       = null;
 	$parent_index = null;
-	$matches      = array( 'real-estate' => null );
+	$matches      = array(
+		'real-estate'    => null,
+		'travel-tourism' => null,
+	);
 	$labels       = array(
-		'real-estate' => __( 'Real Estate', 'rivross-corporate' ),
+		'real-estate'    => __( 'Real Estate', 'rivross-corporate' ),
+		'travel-tourism' => __( 'Travel & Tourism', 'rivross-corporate' ),
 	);
 	$urls = array(
-		'real-estate' => home_url( '/real-estate/' ),
+		'real-estate'    => home_url( '/real-estate/' ),
+		'travel-tourism' => home_url( '/travel-tourism/' ),
 	);
 
 	foreach ( $items as $index => $item ) {
 		$item_url = strtolower( (string) $item->url );
-		if ( false !== strpos( $item_url, '/travel-tourism/' ) || false !== strpos( $item_url, '/tea-business/' ) ) {
+		if ( false !== strpos( $item_url, '/tea-business/' ) ) {
 			continue;
 		}
 		$title = strtolower( trim( wp_strip_all_tags( (string) $item->title ) ) );
@@ -711,7 +716,7 @@ function rivross_prepare_companies_submenu( $items, $args ) {
 			continue;
 		}
 		$item_url = strtolower( (string) $item->url );
-		if ( false !== strpos( $item_url, '/travel-tourism/' ) || false !== strpos( $item_url, '/tea-business/' ) ) {
+		if ( false !== strpos( $item_url, '/tea-business/' ) ) {
 			continue;
 		}
 		$updated[] = $item;

@@ -1133,7 +1133,7 @@
 .leader-card { text-align: center; }
 .leader-card img {
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   object-position: center top;
 }
 .leader-card h3 { margin: 0.65rem 0 0.25rem; font-size: 0.66rem; }
@@ -1223,7 +1223,7 @@
   .leadership-carousel--static .leadership-grid.leadership-carousel__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Keep the responsive leadership cards compact while preserving a clear portrait crop. */
-  .leader-card img { aspect-ratio: 1.45 / 1; }
+  .leader-card img { aspect-ratio: 4 / 5; }
   .leader-card h3 { margin: 0.5rem 0 0.2rem; font-size: 0.64rem; }
   .leader-card p { margin: 0 0.25rem 0.55rem; font-size: 0.56rem; line-height: 1.3; }
   .leader-card .rivross-leader-socials { margin-bottom: 0.55rem; }
