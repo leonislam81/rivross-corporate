@@ -87,7 +87,7 @@ function rivross_service_image_url( $service_id ) {
 		return $image;
 	}
 	$image = rivross_service_meta( $service_id, 'image' );
-	return $image ? esc_url( $image ) : get_theme_file_uri( '/assets/images/projects/projects-hero.png' );
+	return $image ? esc_url( $image ) : get_theme_file_uri( '/assets/images/services-redesign/services-hero.jpg' );
 }
 
 function rivross_service_allowed_icons() {
@@ -223,6 +223,209 @@ function rivross_seed_services() {
 	update_option( 'rivross_services_seeded', 1 );
 }
 add_action( 'init', 'rivross_seed_services', 30 );
+
+/**
+ * Replace the original demo catalogue with the service groups supplied by
+ * RIVROSS. Existing posts are updated in place so their IDs and references
+ * remain valid, while the old public slugs receive permanent redirects.
+ */
+function rivross_migrate_services_catalogue() {
+	$migration_version = '2026-12-service-groups-v3';
+	if ( get_option( 'rivross_services_catalogue_version' ) === $migration_version ) {
+		return;
+	}
+
+	$asset_path = '/assets/images/services-redesign/';
+	$contact    = home_url( '/contact-us/#contact-form' );
+	$services   = array(
+		array(
+			'old_slug' => 'doors-architectural-hardware',
+			'slug' => 'architectural-finishing-services',
+			'title' => 'Architectural & Finishing Services',
+			'category' => 'Architectural & Finishing Services',
+			'icon' => 'building',
+			'tagline' => 'Finishing details that bring a space together.',
+			'intro' => 'From surface preparation to ceiling details, this service coordinates the finishes that complete residential and commercial spaces.',
+			'content' => 'A considered finish starts with the right preparation and materials. RIVROSS can coordinate plaster and wall finishing, tile installation, stone work, painting, polishing and ceiling details to suit the requirements of your space.',
+			'highlights' => "Plaster & Wall Finishing\nFloor & Wall Tiles Installation\nMarble & Granite Work\nInterior & Exterior Painting\nPutty, Polish & Finishing\nGypsum & False Ceiling",
+			'image' => 'architectural-finishing.jpg',
+			'order' => 1,
+		),
+		array(
+			'old_slug' => 'electrical-lighting',
+			'slug' => 'electrical-services',
+			'title' => 'Electrical Services',
+			'category' => 'Electrical Services',
+			'icon' => 'lightbulb',
+			'tagline' => 'Practical electrical work for modern spaces.',
+			'intro' => 'Electrical installation and supply support for homes, offices, and buildings, organized around the requirements of each space.',
+			'content' => 'Electrical work can include wiring, fittings, distribution boards, lighting, generator supply and substation or IPS installation. The exact scope is confirmed against the project requirements.',
+			'highlights' => "Electrical Wiring\nSwitch, Socket & Fittings\nDistribution Board & Circuit Breaker\nLighting System Installation\nGenerator Supply & Installation\nSubstation & IPS Installation",
+			'image' => 'electrical-services.jpg',
+			'order' => 2,
+		),
+		array(
+			'old_slug' => 'plumbing-sanitary-solutions',
+			'slug' => 'plumbing-sanitary-services',
+			'title' => 'Plumbing & Sanitary Services',
+			'category' => 'Plumbing & Sanitary Services',
+			'icon' => 'gear',
+			'tagline' => 'Water and sanitary systems, carefully coordinated.',
+			'intro' => 'Plumbing, drainage, bathroom fittings, pumps, and water storage solutions for everyday building use.',
+			'content' => 'This service group covers water supply and wastewater lines, sanitary fixtures, bathroom fittings, pumps and reservoir systems. The final selection and installation scope can be set for each project.',
+			'highlights' => "Water Supply Line\nDrainage & Wastewater Line\nBathroom Fittings\nCommode, Basin & Shower Installation\nWater Pump Supply & Installation\nWater Reservoir System",
+			'image' => 'plumbing-sanitary.jpg',
+			'order' => 3,
+		),
+		array(
+			'old_slug' => 'civil-works-maintenance',
+			'slug' => 'mechanical-specialized-services',
+			'title' => 'Mechanical & Specialized Services',
+			'category' => 'Mechanical & Specialized Services',
+			'icon' => 'gear',
+			'tagline' => 'Essential building systems, brought together.',
+			'intro' => 'A coordinated scope covering vertical transport, climate control, fire protection, and building security systems.',
+			'content' => 'Mechanical and specialized building systems can include lifts, HVAC and air conditioning, fire protection, alarms, CCTV, security and intercom or network systems. Requirements are scoped for the specific building.',
+			'highlights' => "Lift Supply & Installation\nHVAC & Air Conditioning\nFirefighting System\nFire Alarm System\nCCTV & Security System\nIntercom & Networking",
+			'image' => 'mechanical-specialized.jpg',
+			'order' => 4,
+		),
+		array(
+			'old_slug' => 'glass-aluminium-facade',
+			'slug' => 'doors-windows-exterior-services',
+			'title' => 'Doors, Windows & Exterior Services',
+			'category' => 'Doors, Windows & Exterior Services',
+			'icon' => 'shield',
+			'tagline' => 'Carefully finished openings and exterior details.',
+			'intro' => 'Door, window, glazing, metalwork, facade, and waterproofing work coordinated around the property design.',
+			'content' => 'From aluminium and glass work to doors, locks, grills, facade details and waterproofing, this group brings opening and exterior requirements into one project scope.',
+			'highlights' => "Aluminium & Glass Work\nThai Aluminium & Window Installation\nDoor, Lock & Fittings\nGrill & Steel Work\nBuilding Facade Work\nWaterproofing Services",
+			'image' => 'doors-windows-exterior.jpg',
+			'order' => 5,
+		),
+		array(
+			'old_slug' => 'interior-design-fit-out',
+			'slug' => 'interior-external-development-services',
+			'title' => 'Interior & External Development Services',
+			'category' => 'Interior & External Development Services',
+			'icon' => 'ruler',
+			'tagline' => 'Interior improvements and site development in one scope.',
+			'intro' => 'Interior design and joinery alongside boundary, driveway, parking, rooftop, and landscape development work.',
+			'content' => 'Interior and external development work can include design implementation, kitchen and wardrobe installation, boundary walls, driveways, parking areas, rooftops and landscaping.',
+			'highlights' => "Interior Design & Implementation\nKitchen Cabinet Installation\nWardrobe Installation\nBoundary Wall Construction\nDriveway & Parking Development\nRooftop Development & Landscaping",
+			'image' => 'interior-external-development.jpg',
+			'order' => 6,
+		),
+		array(
+			'old_slug' => 'paint-finishing-waterproofing',
+			'slug' => 'building-management-security-services',
+			'title' => 'Building Management & Security Services',
+			'category' => 'Building Management & Security Services',
+			'icon' => 'shield',
+			'tagline' => 'People and building support for day-to-day operations.',
+			'intro' => 'Security, on-site management, and support staff services organized around the needs of each property.',
+			'content' => 'This group covers security guard services, building management and support staff. Staffing and responsibilities can be aligned with the operating needs of each property.',
+			'highlights' => "Security Guard Service\nBuilding Manager Service\nManagement & Support Staff",
+			'image' => 'building-management-security.jpg',
+			'order' => 7,
+		),
+		array(
+			'old_slug' => 'tiles-ceramics',
+			'slug' => 'additional-city-services',
+			'title' => 'Additional City Services',
+			'category' => 'Additional City Services',
+			'icon' => 'briefcase',
+			'tagline' => 'Practical support for shared urban spaces.',
+			'intro' => 'Property and city support services spanning safety, cleaning, building systems, security, and connectivity.',
+			'content' => 'Additional services listed by RIVROSS include fire and safety, cleaning, electromechanical work, plumbing, interior support, lifts, CCTV, security staff and internet service.',
+			'highlights' => "Fire & Safety Service\nCleaning Staff Service\nElectromechanical Service\nPlumbing Service\nInterior Service\nLift Service\nCCTV Service\nSecurity Guard Service\nInternet Service",
+			'image' => 'additional-city-services.jpg',
+			'order' => 8,
+		),
+	);
+	$legacy_slugs = array();
+
+	foreach ( $services as $service ) {
+		$post = get_page_by_path( $service['old_slug'], OBJECT, 'rivross_service' );
+		if ( ! $post ) {
+			$post = get_page_by_path( $service['slug'], OBJECT, 'rivross_service' );
+		}
+		if ( ! $post ) {
+			continue;
+		}
+
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post->ID,
+					'post_name'    => $service['slug'],
+					'post_title'   => $service['title'],
+					'post_excerpt' => $service['intro'],
+					'post_content' => $service['content'],
+				)
+			)
+		);
+
+		$term = term_exists( $service['category'], 'rivross_service_category' );
+		if ( ! $term ) {
+			$term = wp_insert_term( $service['category'], 'rivross_service_category' );
+		}
+		if ( ! is_wp_error( $term ) && $term ) {
+			$term_id = is_array( $term ) ? (int) $term['term_id'] : (int) $term;
+			wp_set_object_terms( $post->ID, array( $term_id ), 'rivross_service_category', false );
+		}
+
+		$meta = array(
+			'icon'        => $service['icon'],
+			'tagline'     => $service['tagline'],
+			'intro'       => $service['intro'],
+			'highlights'  => $service['highlights'],
+			'image'       => get_theme_file_uri( $asset_path . $service['image'] ),
+			'inquiry_url' => $contact,
+			'order'       => $service['order'],
+		);
+		foreach ( $meta as $key => $value ) {
+			update_post_meta( $post->ID, '_rivross_service_' . $key, $value );
+		}
+		delete_post_meta( $post->ID, '_rivross_service_gallery' );
+		delete_post_meta( $post->ID, '_rivross_service_process' );
+		delete_post_meta( $post->ID, '_thumbnail_id' );
+
+		if ( $post->post_name !== $service['slug'] ) {
+			$legacy_slugs[ $post->post_name ] = $service['slug'];
+		}
+		$legacy_slugs[ $service['old_slug'] ] = $service['slug'];
+	}
+
+	set_theme_mod( 'rivross_services_hero_image', get_theme_file_uri( '/assets/images/services-redesign/services-hero.jpg' ) );
+	set_theme_mod( 'rivross_services_hero_eyebrow', 'RIVROSS GROUP SERVICES' );
+	set_theme_mod( 'rivross_services_hero_line_1', 'Complete building services' );
+	set_theme_mod( 'rivross_services_hero_line_2', 'for better spaces.' );
+	set_theme_mod( 'rivross_services_hero_description', 'Explore practical support for finishes, building systems, interiors and property operations.' );
+	set_theme_mod( 'rivross_services_cta_title', 'Have a project in mind?' );
+	set_theme_mod( 'rivross_services_cta_description', 'Share your requirement and our team will help identify the right service group.' );
+	update_option( 'rivross_service_legacy_slugs', $legacy_slugs );
+	update_option( 'rivross_services_catalogue_version', $migration_version );
+}
+add_action( 'init', 'rivross_migrate_services_catalogue', 31 );
+
+/** Redirect old starter service links to their updated single-service pages. */
+function rivross_redirect_legacy_service_slugs() {
+	if ( is_admin() || ! is_404() ) {
+		return;
+	}
+	$old_slug    = sanitize_title( get_query_var( 'name' ) );
+	$legacy_slugs = get_option( 'rivross_service_legacy_slugs', array() );
+	if ( empty( $old_slug ) || empty( $legacy_slugs[ $old_slug ] ) ) {
+		return;
+	}
+	$service = get_page_by_path( $legacy_slugs[ $old_slug ], OBJECT, 'rivross_service' );
+	if ( $service ) {
+		wp_safe_redirect( get_permalink( $service ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'rivross_redirect_legacy_service_slugs', 1 );
 
 function rivross_service_flush_rewrites() {
 	rivross_register_service_content();
