@@ -63,3 +63,21 @@
 .property-single-aside__phone .rivross-icon{display:block;width:1.15rem!important;height:1.15rem!important;max-width:1.15rem;flex:0 0 1.15rem;overflow:visible}
 .property-single-aside__phone:hover,.property-single-aside__phone:focus-visible{color:var(--rivross-color-gold-light);text-decoration:underline;text-decoration-color:var(--rivross-color-gold);text-underline-offset:.2em}
 
+/* Refined property listing image frames */
+.property-grid>.property-card,
+.property-related__grid>.property-card{border-radius:14px;box-shadow:0 12px 30px rgba(6,26,54,.07)}
+.property-grid>.property-card .property-card__media,
+.property-related__grid>.property-card .property-card__media{aspect-ratio:1.58;margin:.55rem .55rem 0;border:1px solid rgba(6,26,54,.08);border-radius:10px;background:#edf1f5;isolation:isolate}
+.property-grid>.property-card .property-card__media img,
+.property-related__grid>.property-card .property-card__media img{object-fit:cover;object-position:center 48%;filter:brightness(1.06) saturate(1.06);transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .4s ease}
+.property-grid>.property-card:hover .property-card__media img,
+.property-related__grid>.property-card:hover .property-card__media img{transform:scale(1.045);filter:brightness(1.03) saturate(1.1)}
+.property-grid>.property-card .property-card__type,
+.property-grid>.property-card .property-card__status{z-index:2;top:.8rem;bottom:auto;display:inline-flex;align-items:center;min-height:28px;padding:.35rem .7rem;border:1px solid rgba(255,255,255,.72);border-radius:999px;box-shadow:0 4px 14px rgba(6,26,54,.15);font-size:.59rem;letter-spacing:.055em}
+.property-grid>.property-card .property-card__type{left:.8rem;background:#e6ab34;color:var(--rivross-color-navy)}
+.property-grid>.property-card .property-card__status{right:.8rem;left:auto;background:rgba(6,26,54,.82);color:#fff}
+.property-grid>.property-card .property-card__favorite{z-index:2;top:auto;right:.8rem;bottom:.8rem;width:36px;height:36px;border:1px solid rgba(255,255,255,.78);background:rgba(6,26,54,.64);box-shadow:0 4px 14px rgba(6,26,54,.18);backdrop-filter:blur(8px);transition:background .2s ease,transform .2s ease}
+.property-grid>.property-card:hover .property-card__favorite{transform:translateY(-2px);background:rgba(6,26,54,.86)}
+.property-grid>.property-card .property-card__favorite .rivross-icon{width:1.05rem;height:1.05rem}
+@media(max-width:480px){.property-grid>.property-card .property-card__media,.property-related__grid>.property-card .property-card__media{aspect-ratio:1.5}}
+
