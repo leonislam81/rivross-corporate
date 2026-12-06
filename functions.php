@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RIVROSS_THEME_VERSION', '1.0.57' );
+define( 'RIVROSS_THEME_VERSION', '1.0.58' );
 
 require_once get_template_directory() . '/inc/partner-logos.php';
 require_once get_template_directory() . '/inc/customizer.php';
@@ -232,6 +232,17 @@ function rivross_enqueue_assets() {
 		file_exists( $navigation_script ) ? filemtime( $navigation_script ) : RIVROSS_THEME_VERSION,
 		true
 	);
+
+	if ( is_page( 'real-estate' ) || is_page_template( 'page-real-estate.php' ) || is_page( 'projects' ) || is_page_template( 'page-projects.php' ) || is_post_type_archive( 'rivross_service' ) || is_home() || is_page( 'news-media' ) || is_page_template( 'page-news-media.php' ) || is_page( 'events' ) || is_page_template( 'page-events.php' ) ) {
+		$live_search_script = get_template_directory() . '/assets/js/live-search.js';
+		wp_enqueue_script(
+			'rivross-live-search',
+			get_template_directory_uri() . '/assets/js/live-search.js',
+			array(),
+			file_exists( $live_search_script ) ? filemtime( $live_search_script ) : RIVROSS_THEME_VERSION,
+			true
+		);
+	}
 
 	if ( is_front_page() || is_page_template( 'page-home.php' ) ) {
 		wp_enqueue_style(
