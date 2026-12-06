@@ -7,8 +7,9 @@
 
 $variant = rivross_maintenance_variant();
 $email   = sanitize_email( get_theme_mod( 'rivross_contact_email', 'rivrossgroup@gmail.com' ) );
-$phone   = (string) get_theme_mod( 'rivross_contact_phone', '01796-566279' );
-$phone_href = preg_replace( '/[^0-9+]/', '', $phone );
+$phone_numbers = rivross_contact_phone_numbers( get_theme_mod( 'rivross_contact_phone', '01928-408736 / 01722-578568' ) );
+$phone   = implode( ' / ', $phone_numbers );
+$phone_href = preg_replace( '/[^0-9+]/', '', isset( $phone_numbers[0] ) ? $phone_numbers[0] : '' );
 $contact_href = 'mailto:' . $email . '?subject=' . rawurlencode( 'RIVROSS website launch' );
 $home_href = home_url( '/' );
 $socials = array( 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'instagram' => 'Instagram' );

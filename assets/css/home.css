@@ -1326,6 +1326,9 @@
 #properties .property-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(6,26,54,.14)}
 #properties .property-card__image-link{position:relative;display:block;aspect-ratio:1.52;overflow:hidden}
 #properties .property-card__image-link img{height:100%;transition:transform .45s ease}
+#properties .property-card__image-link img{object-fit:contain;background:#f3f6f8}
+#properties .property-card__disclosure{position:absolute;right:.65rem;bottom:.65rem;z-index:2;padding:.35rem .55rem;border:1px solid rgba(255,255,255,.3);border-radius:3px;background:rgba(6,26,54,.84);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.03em;line-height:1.2}
+#properties .property-card__price-note{display:block;margin-top:-.4rem;color:var(--rivross-color-muted);font-size:.62rem;line-height:1.4}
 #properties .property-card:hover .property-card__image-link img{transform:scale(1.055)}
 #properties .property-card__image-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,54,.06) 38%,rgba(6,26,54,.74) 100%)}
 #properties .property-card__tag,#properties .property-card__status{position:absolute;z-index:1;top:1rem;display:inline-flex;align-items:center;box-sizing:border-box;min-height:26px;padding:.33rem .6rem;border-radius:999px;font-size:.59rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
@@ -1520,3 +1523,40 @@
   text-transform: none;
 }
 
+
+/* Keep the longer Travel & Tourism call-to-action on one clean line. */
+#businesses .business-card--travel-tourism a{max-width:100%;white-space:nowrap;gap:.3rem;padding-inline:.72rem;font-size:.62rem}
+#businesses .business-card--travel-tourism a .rivross-icon{flex:0 0 .85rem;width:.85rem;height:.85rem}
+#businesses .business-card--real-estate a,#businesses .business-card--travel-tourism a{font-size:.7rem}
+
+/* Keep the split business cards readable when their grid column is narrow. */
+#businesses .business-card{container-name:business-card;container-type:inline-size}
+#businesses .business-card__content{box-sizing:border-box;min-width:0;width:100%}
+#businesses .business-card h3{overflow-wrap:break-word}
+#businesses .business-card a{display:inline-flex;align-items:center;justify-content:space-between;gap:.6rem;width:fit-content;max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.4}
+#businesses .business-card a .rivross-icon{flex:0 0 .95rem;width:.95rem;height:.95rem}
+#businesses .business-card--travel-tourism a{white-space:normal;font-size:.7rem}
+@media (min-width:601px){
+  #businesses .business-grid--paired{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #businesses .business-card__content{padding:clamp(1.5rem,4cqi,2.5rem)}
+  #businesses .business-card h3{max-width:12ch;font-size:clamp(1.55rem,5cqi,3.1rem)}
+}
+@media (min-width:851px) and (max-width:1100px){
+  #businesses .business-card{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+}
+@media (max-width:850px){
+  #businesses .business-grid--paired{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:601px){
+  @container business-card (max-width:560px){
+    #businesses .business-card{grid-template-columns:minmax(0,1fr);min-height:360px;background-position:center}
+    #businesses .business-card:before{background:linear-gradient(90deg,rgba(6,26,54,.8),rgba(6,26,54,.46))}
+    #businesses .business-card__content{grid-column:1;min-height:360px;padding:clamp(1.5rem,7cqi,2.5rem);background:rgba(6,26,54,.72)}
+    #businesses .business-card h3{max-width:12ch;font-size:clamp(1.55rem,7.1cqi,2.35rem)}
+    #businesses .business-card p{max-width:34ch}
+    #businesses .business-card__highlights{gap:.55rem .8rem}
+    #businesses .business-card__highlights li{font-size:.66rem}
+    #businesses .business-card a{font-size:clamp(.64rem,2.4cqi,.72rem);padding:.68rem .78rem}
+    #businesses .business-card--travel-tourism a{font-size:clamp(.64rem,2.4cqi,.72rem);padding-inline:.78rem}
+  }
+}

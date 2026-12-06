@@ -71,10 +71,11 @@
 
 			<div class="footer-column footer-contact">
 				<h3><?php echo esc_html( get_theme_mod( 'rivross_footer_contact_title', __( 'Contact Information', 'rivross-corporate' ) ) ); ?></h3>
+				<?php $footer_phones = rivross_contact_phone_numbers( get_theme_mod( 'rivross_contact_phone', '01928-408736 / 01722-578568' ) ); ?>
 				<ul class="footer-contact__list">
-					<li><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( get_theme_mod( 'rivross_contact_address', '3/3 Matuail Junglebari, Jatrabari, Dhaka-1362, Bangladesh' ) ); ?></span></li>
+					<li><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( get_theme_mod( 'rivross_contact_address', 'Mirpur DOHS, Avenue 3, Road No. 10, House No. 178, Dhaka, Bangladesh' ) ); ?></span></li>
 					<li><a href="mailto:<?php echo esc_attr( get_theme_mod( 'rivross_contact_email', 'rivrossgroup@gmail.com' ) ); ?>"><?php echo rivross_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( get_theme_mod( 'rivross_contact_email', 'rivrossgroup@gmail.com' ) ); ?></span></a></li>
-					<li><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', get_theme_mod( 'rivross_contact_phone', '01796-566279' ) ) ); ?>"><?php echo rivross_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( get_theme_mod( 'rivross_contact_phone', '01796-566279' ) ); ?></span></a></li>
+					<li><?php echo rivross_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="footer-contact__phones"><?php foreach ( $footer_phones as $phone_index => $footer_phone ) : ?><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $footer_phone ) ); ?>"><?php echo esc_html( $footer_phone ); ?></a><?php if ( $phone_index < count( $footer_phones ) - 1 ) : ?><span aria-hidden="true"> / </span><?php endif; ?><?php endforeach; ?></span></li>
 					<li><?php echo rivross_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( get_theme_mod( 'rivross_footer_hours', __( 'Saturday - Thursday | 10:00 AM - 07:00 PM', 'rivross-corporate' ) ) ); ?></span></li>
 				</ul>
 			</div>

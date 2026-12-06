@@ -16,15 +16,15 @@ $hero_line_2 = get_theme_mod( 'rivross_contact_hero_line_2', __( 'With Rivross',
 $hero_description = str_replace( '\\n', "\n", (string) get_theme_mod( 'rivross_contact_hero_description', __( "We're here to answer your questions, listen to your ideas and help you find the perfect solution for your real estate needs.", 'rivross-corporate' ) ) );
 
 $contact_items = array(
-	array( get_theme_mod( 'rivross_contact_call_icon', 'phone' ), get_theme_mod( 'rivross_contact_call_title', __( 'Call Us', 'rivross-corporate' ) ), get_theme_mod( 'rivross_contact_call_phone', '01796-565279' ), get_theme_mod( 'rivross_contact_call_meta', __( 'Sat - Thu (10:00 AM - 07:00 PM)', 'rivross-corporate' ) ) ),
+	array( get_theme_mod( 'rivross_contact_call_icon', 'phone' ), get_theme_mod( 'rivross_contact_call_title', __( 'Call Us', 'rivross-corporate' ) ), get_theme_mod( 'rivross_contact_call_phone', '01928-408736 / 01722-578568' ), get_theme_mod( 'rivross_contact_call_meta', __( 'Sat - Thu (10:00 AM - 07:00 PM)', 'rivross-corporate' ) ) ),
 	array( get_theme_mod( 'rivross_contact_email_icon', 'mail' ), get_theme_mod( 'rivross_contact_email_title', __( 'Email Us', 'rivross-corporate' ) ), get_theme_mod( 'rivross_contact_email_address', 'rivrossgroup@gmail.com' ), get_theme_mod( 'rivross_contact_email_meta', __( 'We reply within 24 hours', 'rivross-corporate' ) ) ),
-	array( get_theme_mod( 'rivross_contact_visit_icon', 'pin' ), get_theme_mod( 'rivross_contact_visit_title', __( 'Visit Us', 'rivross-corporate' ) ), get_theme_mod( 'rivross_contact_visit_address', '3/3 Matirari, Jamebagh, Jurabagh, Dhaka-1204, Bangladesh' ), get_theme_mod( 'rivross_contact_visit_meta', '' ) ),
+	array( get_theme_mod( 'rivross_contact_visit_icon', 'pin' ), get_theme_mod( 'rivross_contact_visit_title', __( 'Visit Us', 'rivross-corporate' ) ), get_theme_mod( 'rivross_contact_visit_address', 'Mirpur DOHS, Avenue 3, Road No. 10, House No. 178, Dhaka, Bangladesh' ), get_theme_mod( 'rivross_contact_visit_meta', '' ) ),
 	array( get_theme_mod( 'rivross_contact_hours_icon', 'clock' ), get_theme_mod( 'rivross_contact_hours_title', __( 'Office Hours', 'rivross-corporate' ) ), get_theme_mod( 'rivross_contact_hours', 'Saturday - Thursday' ), get_theme_mod( 'rivross_contact_hours_meta', '10:00 AM - 07:00 PM' ) ),
 );
 
 $map_label = get_theme_mod( 'rivross_contact_map_label', __( 'Our Office Location', 'rivross-corporate' ) );
-$map_address = get_theme_mod( 'rivross_contact_map_address', '3/3 Matirari, Jamebagh, Jurabagh, Dhaka-1204, Bangladesh' );
-$map_url = get_theme_mod( 'rivross_contact_map_url', 'https://maps.google.com/?q=Jatrabari,Dhaka' );
+$map_address = get_theme_mod( 'rivross_contact_map_address', 'Mirpur DOHS, Avenue 3, Road No. 10, House No. 178, Dhaka, Bangladesh' );
+$map_url = get_theme_mod( 'rivross_contact_map_url', 'https://maps.google.com/?q=Mirpur+DOHS%2C+Avenue+3%2C+Road+No.+10%2C+House+No.+178%2C+Dhaka%2C+Bangladesh' );
 $form_heading = get_theme_mod( 'rivross_contact_form_heading', __( 'Send Us a Message', 'rivross-corporate' ) );
 $form_privacy = get_theme_mod( 'rivross_contact_form_privacy', __( 'Your information is safe with us. We respect your privacy.', 'rivross-corporate' ) );
 
@@ -111,7 +111,7 @@ if ( class_exists( 'WPCF7_ContactForm' ) ) {
 			<div class="contact-section-heading"><span class="rivross-eyebrow"><?php echo esc_html( $map_label ); ?></span><span class="contact-heading-rule"></span></div>
 			<div class="contact-map" role="img" aria-label="<?php echo esc_attr( $map_address ); ?>">
 				<div class="contact-map__roads contact-map__roads--one"></div><div class="contact-map__roads contact-map__roads--two"></div><div class="contact-map__roads contact-map__roads--three"></div>
-				<div class="contact-map__water"></div><span class="contact-map__label contact-map__label--north">Jamebagh Rd</span><span class="contact-map__label contact-map__label--south">Matirari Jame Masjid</span><span class="contact-map__pin" aria-hidden="true"><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<div class="contact-map__water"></div><span class="contact-map__label contact-map__label--north">Road No. 10</span><span class="contact-map__label contact-map__label--south">Mirpur DOHS</span><span class="contact-map__pin" aria-hidden="true"><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 			</div>
 			<div class="contact-location-card__details">
 				<div class="contact-location-card__address"><span aria-hidden="true"><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><p><?php echo esc_html( $map_address ); ?></p></div>

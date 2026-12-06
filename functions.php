@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RIVROSS_THEME_VERSION', '1.0.54' );
+define( 'RIVROSS_THEME_VERSION', '1.0.55' );
 
 require_once get_template_directory() . '/inc/partner-logos.php';
 require_once get_template_directory() . '/inc/customizer.php';
@@ -581,6 +581,22 @@ function rivross_theme_link( $url ) {
 		return home_url( '/' . $url );
 	}
 	return $url;
+}
+
+/**
+ * Return configured contact numbers as individual values.
+ *
+ * @param string|null $phone Contact phone value, or null to use the site setting.
+ * @return string[]
+ */
+function rivross_contact_phone_numbers( $phone = null ) {
+	if ( null === $phone ) {
+		$phone = get_theme_mod( 'rivross_contact_phone', '01928-408736 / 01722-578568' );
+	}
+
+	$numbers = preg_split( '/\s*(?:[,;|\/]|\band\b)\s*/i', (string) $phone );
+	$numbers = array_map( 'trim', $numbers ? $numbers : array() );
+	return array_values( array_filter( $numbers, 'strlen' ) );
 }
 
 function rivross_primary_menu_fallback() {

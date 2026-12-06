@@ -24,7 +24,7 @@ function rivross_seed_legal_pages() {
 				. '<h2>Intellectual property</h2><p>RIVROSS owns or licenses the website text, branding, images and other materials. You may not reproduce or distribute them without written permission.</p>'
 				. '<h2>External links</h2><p>Links to third-party websites are provided for convenience. RIVROSS does not control or endorse their content, availability or policies.</p>'
 				. '<h2>Changes to these terms</h2><p>We may update these terms when our services or legal requirements change. The updated version will be published on this page.</p>'
-				. '<h2>Contact</h2><p>For questions about these terms, contact us at <a href="mailto:rivrossgroup@gmail.com">rivrossgroup@gmail.com</a> or call <a href="tel:+8801796566279">+880 1796-566279</a>.</p>',
+				. '<h2>Contact</h2><p>For questions about these terms, contact us at <a href="mailto:rivrossgroup@gmail.com">rivrossgroup@gmail.com</a> or call <a href="tel:01928408736">01928-408736</a> or <a href="tel:01722578568">01722-578568</a>.</p>',
 		),
 		'privacy-policy'        => array(
 			'title'   => __( 'Privacy Policy', 'rivross-corporate' ),

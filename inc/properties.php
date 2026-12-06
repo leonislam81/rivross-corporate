@@ -52,8 +52,11 @@ function rivross_property_fields() {
 		'location' => array( 'label' => __( 'Location', 'rivross-corporate' ), 'type' => 'text' ),
 		'address' => array( 'label' => __( 'Address', 'rivross-corporate' ), 'type' => 'text' ),
 		'developer' => array( 'label' => __( 'Developer', 'rivross-corporate' ), 'type' => 'text' ),
+		'sales_partner' => array( 'label' => __( 'Sales & Marketing Partner', 'rivross-corporate' ), 'type' => 'text' ),
+		'sales_contact' => array( 'label' => __( 'Project Contact Number', 'rivross-corporate' ), 'type' => 'text' ),
 		'type' => array( 'label' => __( 'Property Type Label', 'rivross-corporate' ), 'type' => 'text' ),
 		'land_area' => array( 'label' => __( 'Land Area', 'rivross-corporate' ), 'type' => 'text' ),
+		'units_per_floor' => array( 'label' => __( 'Units per Floor', 'rivross-corporate' ), 'type' => 'text' ),
 		'structural_consultant' => array( 'label' => __( 'Structural, Facade & MEP Consultant', 'rivross-corporate' ), 'type' => 'text' ),
 		'facing' => array( 'label' => __( 'Facing of the Land', 'rivross-corporate' ), 'type' => 'text' ),
 		'front_roads' => array( 'label' => __( 'Front Roads', 'rivross-corporate' ), 'type' => 'text' ),
@@ -69,23 +72,32 @@ function rivross_property_fields() {
 		'kitchen' => array( 'label' => __( 'Number of Kitchen', 'rivross-corporate' ), 'type' => 'text' ),
 		'bathrooms' => array( 'label' => __( 'Bathrooms', 'rivross-corporate' ), 'type' => 'text' ),
 		'balcony' => array( 'label' => __( 'Number of Balcony', 'rivross-corporate' ), 'type' => 'text' ),
-		'units' => array( 'label' => __( 'Number of Unit', 'rivross-corporate' ), 'type' => 'text' ),
+		'units' => array( 'label' => __( 'Total Flats / Units', 'rivross-corporate' ), 'type' => 'text' ),
 		'parking' => array( 'label' => __( 'Parking', 'rivross-corporate' ), 'type' => 'text' ),
-		'status' => array( 'label' => __( 'Project Status', 'rivross-corporate' ), 'type' => 'select', 'options' => array( 'Ongoing', 'Upcoming', 'Completed', 'Ready', 'Handover' ) ),
+		'status' => array( 'label' => __( 'Project Status', 'rivross-corporate' ), 'type' => 'select', 'options' => array( 'Not stated', 'Ongoing', 'Upcoming', 'Completed', 'Ready', 'Handover' ) ),
+		'construction_progress' => array( 'label' => __( 'Construction Progress / Status Details', 'rivross-corporate' ), 'type' => 'text' ),
 		'price' => array( 'label' => __( 'Price', 'rivross-corporate' ), 'type' => 'text' ),
+		'price_basis' => array( 'label' => __( 'Price Basis / Note', 'rivross-corporate' ), 'type' => 'text' ),
 		'price_value' => array( 'label' => __( 'Price Numeric Value (for sorting)', 'rivross-corporate' ), 'type' => 'number' ),
 		'handover' => array( 'label' => __( 'Handover', 'rivross-corporate' ), 'type' => 'text' ),
 		'sort_order' => array( 'label' => __( 'Display Order', 'rivross-corporate' ), 'type' => 'number' ),
 		'image' => array( 'label' => __( 'Property Image', 'rivross-corporate' ), 'type' => 'url' ),
 		'hero_image' => array( 'label' => __( 'Hero Image', 'rivross-corporate' ), 'type' => 'url' ),
 		'at_a_glance_image' => array( 'label' => __( 'At-a-Glance Image', 'rivross-corporate' ), 'type' => 'url' ),
-		'floor_plan' => array( 'label' => __( 'Floor Plan Image', 'rivross-corporate' ), 'type' => 'url' ),
+		'floor_plans' => array( 'label' => __( 'Floor Plan Images', 'rivross-corporate' ), 'type' => 'textarea' ),
+		'floor_plan_labels' => array( 'label' => __( 'Floor Plan Captions (one per image)', 'rivross-corporate' ), 'type' => 'textarea' ),
+		'floor_plan' => array( 'label' => __( 'Single Floor Plan Image (legacy fallback)', 'rivross-corporate' ), 'type' => 'url' ),
 		'at_a_glance' => array( 'label' => __( 'At-a-Glance Specifications', 'rivross-corporate' ), 'type' => 'textarea' ),
+		'unit_options' => array( 'label' => __( 'Unit Options & Room Dimensions', 'rivross-corporate' ), 'type' => 'textarea' ),
+		'project_highlights' => array( 'label' => __( 'Project Highlights', 'rivross-corporate' ), 'type' => 'textarea' ),
 		'amenities' => array( 'label' => __( 'Features & Amenities', 'rivross-corporate' ), 'type' => 'textarea' ),
 		'gallery' => array( 'label' => __( 'Gallery Images', 'rivross-corporate' ), 'type' => 'textarea' ),
 		'map_url' => array( 'label' => __( 'Map Location URL', 'rivross-corporate' ), 'type' => 'url' ),
 		'video_url' => array( 'label' => __( 'Video Tour URL', 'rivross-corporate' ), 'type' => 'url' ),
 		'source_url' => array( 'label' => __( 'Partner Source URL', 'rivross-corporate' ), 'type' => 'url' ),
+		'source_page' => array( 'label' => __( 'Source Brochure Page', 'rivross-corporate' ), 'type' => 'text' ),
+		'source_note' => array( 'label' => __( 'Source Notes / Items to Confirm', 'rivross-corporate' ), 'type' => 'textarea' ),
+		'image_type' => array( 'label' => __( 'Main Image Label', 'rivross-corporate' ), 'type' => 'select', 'options' => array( "Artist's Impression", 'Project Photograph' ) ),
 		'brochure_url' => array( 'label' => __( 'Brochure Download URL', 'rivross-corporate' ), 'type' => 'url' ),
 		'inquiry_url' => array( 'label' => __( 'Contact / Inquiry URL', 'rivross-corporate' ), 'type' => 'url' ),
 	);
@@ -107,7 +119,10 @@ function rivross_property_meta( $property_id, $field, $default = '' ) {
  */
 function rivross_property_structured_facts( $property_id ) {
 	$fields = array(
+		'developer'              => array( 'icon' => 'building', 'label' => __( 'Developer', 'rivross-corporate' ) ),
+		'sales_partner'          => array( 'icon' => 'building', 'label' => __( 'Sales & Marketing Partner', 'rivross-corporate' ) ),
 		'land_area'              => array( 'icon' => 'ruler', 'label' => __( 'Land Area', 'rivross-corporate' ) ),
+		'units_per_floor'        => array( 'icon' => 'grid', 'label' => __( 'Units per Floor', 'rivross-corporate' ) ),
 		'structural_consultant'  => array( 'icon' => 'building', 'label' => __( 'Structural, Facade & MEP Consultant', 'rivross-corporate' ) ),
 		'facing'                 => array( 'icon' => 'pin', 'label' => __( 'Facing of the Land', 'rivross-corporate' ) ),
 		'front_roads'            => array( 'icon' => 'ruler', 'label' => __( 'Front Roads', 'rivross-corporate' ) ),
@@ -119,6 +134,7 @@ function rivross_property_structured_facts( $property_id ) {
 		'size'                   => array( 'icon' => 'ruler', 'label' => __( 'Size of Units', 'rivross-corporate' ) ),
 		'parking'                => array( 'icon' => 'car', 'label' => __( 'Number of Car Parking', 'rivross-corporate' ) ),
 		'status'                 => array( 'icon' => 'shield', 'label' => __( 'STATUS', 'rivross-corporate' ) ),
+		'construction_progress'  => array( 'icon' => 'building', 'label' => __( 'Construction Progress', 'rivross-corporate' ) ),
 		'address'                => array( 'icon' => 'pin', 'label' => __( 'ADDRESS', 'rivross-corporate' ) ),
 		'bedrooms'               => array( 'icon' => 'bed', 'label' => __( 'Number Of Bed Room', 'rivross-corporate' ) ),
 		'drawing'                => array( 'icon' => 'grid', 'label' => __( 'Number Of Drawing', 'rivross-corporate' ) ),
@@ -131,7 +147,7 @@ function rivross_property_structured_facts( $property_id ) {
 	$facts = array();
 	foreach ( $fields as $key => $field ) {
 		$value = rivross_property_meta( $property_id, $key );
-		if ( '' === trim( (string) $value ) ) {
+		if ( '' === trim( (string) $value ) || in_array( strtolower( trim( (string) $value ) ), array( 'not stated', 'n/a' ), true ) ) {
 			continue;
 		}
 		$facts[] = array( $field['icon'], $field['label'], $value );
@@ -140,10 +156,10 @@ function rivross_property_structured_facts( $property_id ) {
 }
 
 function rivross_property_image_url( $property_id ) {
-	$image = get_the_post_thumbnail_url( $property_id, 'large' );
-	if ( $image ) { return $image; }
 	$image = rivross_property_meta( $property_id, 'image' );
-	return $image ? esc_url( $image ) : get_theme_file_uri( '/assets/images/real-estate/real-estate-hero.png' );
+	if ( $image ) { return esc_url( $image ); }
+	$image = get_the_post_thumbnail_url( $property_id, 'large' );
+	return $image ? $image : get_theme_file_uri( '/assets/images/real-estate/real-estate-hero.png' );
 }
 
 function rivross_property_meta_box() {
@@ -154,7 +170,7 @@ add_action( 'add_meta_boxes', 'rivross_property_meta_box' );
 function rivross_render_property_meta_box( $post ) {
 	wp_nonce_field( 'rivross_save_property', 'rivross_property_nonce' );
 	$fields = rivross_property_fields();
-	echo '<p class="description">' . esc_html__( 'These fields power the property cards, filters and individual details page. The overview fields below control every fact shown on the details page. Use the Featured Image panel for the primary image, or use the image buttons below to choose from the Media Library or upload new images. Gallery images stay one URL per line.', 'rivross-corporate' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'These fields power the property cards, filters and individual details page. The overview fields below control every fact shown on the details page. Use Property Image for the main listing image and Hero Image for a separate detail-page hero. Add one floor plan image per line and one matching caption per line. The WordPress Featured Image is only used as a fallback when Property Image is empty.', 'rivross-corporate' ) . '</p>';
 	echo '<table class="form-table"><tbody>';
 	foreach ( $fields as $key => $field ) {
 		$value = rivross_property_meta( $post->ID, $key );
@@ -166,8 +182,10 @@ function rivross_render_property_meta_box( $post ) {
 			}
 			echo '</select>';
 		} elseif ( 'textarea' === $field['type'] ) {
-			if ( 'gallery' === $key ) {
-				echo '<textarea class="large-text rivross-media-input rivross-media-gallery" rows="3" id="rivross_property_' . esc_attr( $key ) . '" name="rivross_property_' . esc_attr( $key ) . '">' . esc_textarea( $value ) . '</textarea><p><button type="button" class="button rivross-media-button" data-target="rivross_property_' . esc_attr( $key ) . '" data-multiple="1">' . esc_html__( 'Choose / Upload Images', 'rivross-corporate' ) . '</button> <button type="button" class="button rivross-media-clear" data-target="rivross_property_' . esc_attr( $key ) . '">' . esc_html__( 'Clear Gallery', 'rivross-corporate' ) . '</button></p><div class="rivross-media-preview" data-preview-for="rivross_property_' . esc_attr( $key ) . '" style="display:none;max-width:600px;margin-top:8px;"></div><p class="description">' . esc_html__( 'Select multiple images from the Media Library or upload new ones. A thumbnail preview appears here, and one image URL is kept per line.', 'rivross-corporate' ) . '</p>';
+			if ( in_array( $key, array( 'gallery', 'floor_plans' ), true ) ) {
+				$clear_label = 'floor_plans' === $key ? __( 'Clear Floor Plans', 'rivross-corporate' ) : __( 'Clear Gallery', 'rivross-corporate' );
+				$description = 'floor_plans' === $key ? __( 'Select or upload all plan images for this project. Keep the order aligned with Floor Plan Captions below.', 'rivross-corporate' ) : __( 'Select multiple images from the Media Library or upload new ones. One image URL is kept per line.', 'rivross-corporate' );
+				echo '<textarea class="large-text rivross-media-input rivross-media-gallery" rows="3" id="rivross_property_' . esc_attr( $key ) . '" name="rivross_property_' . esc_attr( $key ) . '">' . esc_textarea( $value ) . '</textarea><p><button type="button" class="button rivross-media-button" data-target="rivross_property_' . esc_attr( $key ) . '" data-multiple="1">' . esc_html__( 'Choose / Upload Images', 'rivross-corporate' ) . '</button> <button type="button" class="button rivross-media-clear" data-target="rivross_property_' . esc_attr( $key ) . '">' . esc_html( $clear_label ) . '</button></p><div class="rivross-media-preview" data-preview-for="rivross_property_' . esc_attr( $key ) . '" style="display:none;max-width:600px;margin-top:8px;"></div><p class="description">' . esc_html( $description ) . '</p>';
 			} else {
 				echo '<textarea class="large-text" rows="5" id="rivross_property_' . esc_attr( $key ) . '" name="rivross_property_' . esc_attr( $key ) . '">' . esc_textarea( $value ) . '</textarea>';
 			}
@@ -199,7 +217,7 @@ function rivross_save_property_meta( $post_id ) {
 			} elseif ( 'select' === $field['type'] ) {
 			$value = in_array( $raw, $field['options'], true ) ? $raw : '';
 		} else {
-				$value = 'url' === $field['type'] ? esc_url_raw( $raw ) : ( 'textarea' === $field['type'] ? ( 'gallery' === $key ? rivross_sanitize_gallery_urls( $raw ) : sanitize_textarea_field( $raw ) ) : sanitize_text_field( $raw ) );
+				$value = 'url' === $field['type'] ? esc_url_raw( $raw ) : ( 'textarea' === $field['type'] ? ( in_array( $key, array( 'gallery', 'floor_plans' ), true ) ? rivross_sanitize_gallery_urls( $raw ) : sanitize_textarea_field( $raw ) ) : sanitize_text_field( $raw ) );
 		}
 		if ( '' === $value ) {
 			delete_post_meta( $post_id, '_rivross_property_' . $key );
@@ -232,6 +250,10 @@ add_action( 'manage_rivross_property_posts_custom_column', 'rivross_property_adm
 
 function rivross_seed_properties() {
 	if ( get_option( 'rivross_properties_seeded' ) ) { return; }
+	if ( file_exists( get_template_directory() . '/data/real-estate-portfolio.json' ) ) {
+		update_option( 'rivross_properties_seeded', 1 );
+		return;
+	}
 	$terms = array( 'Apartment', 'Commercial', 'Land / Plot' );
 	foreach ( $terms as $term ) {
 		if ( ! term_exists( $term, 'rivross_property_type' ) ) { wp_insert_term( $term, 'rivross_property_type' ); }
@@ -283,6 +305,9 @@ function rivross_partner_local_asset_url( $slug, $filename, $fallback = '' ) {
 
 /** Import the approved Principal Group portfolio into the existing Properties CPT. */
 function rivross_import_partner_properties() {
+	if ( file_exists( get_template_directory() . '/data/real-estate-portfolio.json' ) ) {
+		return;
+	}
 	if ( '2' === (string) get_option( 'rivross_partner_properties_imported' ) ) {
 		return;
 	}
@@ -415,6 +440,139 @@ function rivross_import_partner_properties() {
 	update_option( 'rivross_partner_properties_imported', '2' );
 }
 add_action( 'init', 'rivross_import_partner_properties', 35 );
+
+/**
+ * Replace the published property catalog with the reviewed PDF portfolio.
+ * Existing non-matching records are retained as drafts so the change is reversible.
+ */
+function rivross_import_pdf_portfolio_projects() {
+	$version = '3';
+	$minimum_migration_version = '3';
+	$imported_version = (string) get_option( 'rivross_pdf_portfolio_imported' );
+	/* Once the reviewed catalog has reached v3, dashboard edits remain the source of truth. */
+	if ( $imported_version && version_compare( $imported_version, $minimum_migration_version, '>=' ) ) {
+		return;
+	}
+	$data_file = get_template_directory() . '/data/real-estate-portfolio.json';
+	if ( ! file_exists( $data_file ) ) {
+		return;
+	}
+	$projects = json_decode( (string) file_get_contents( $data_file ), true );
+	if ( ! is_array( $projects ) || 10 !== count( $projects ) ) {
+		return;
+	}
+	$imported_slugs = array();
+	$imported_count = 0;
+	foreach ( $projects as $project ) {
+		$slug = sanitize_title( isset( $project['slug'] ) ? $project['slug'] : '' );
+		$title = sanitize_text_field( isset( $project['title'] ) ? $project['title'] : '' );
+		if ( ! $slug || ! $title ) {
+			continue;
+		}
+		$image_path = isset( $project['image'] ) ? ltrim( (string) $project['image'], '/' ) : '';
+		if ( ! $image_path || ! file_exists( get_template_directory() . '/' . $image_path ) ) {
+			continue;
+		}
+		$image_url = get_theme_file_uri( '/' . $image_path );
+		$existing = get_page_by_path( $slug, OBJECT, 'rivross_property' );
+		$post_values = array(
+			'post_type'    => 'rivross_property',
+			'post_status'  => 'publish',
+			'post_title'   => $title,
+			'post_name'    => $slug,
+			'post_excerpt' => sanitize_textarea_field( isset( $project['excerpt'] ) ? $project['excerpt'] : '' ),
+			'post_content' => wp_kses_post( isset( $project['content'] ) ? $project['content'] : '' ),
+		);
+		if ( $existing ) {
+			$post_values['ID'] = $existing->ID;
+			$post_id = wp_update_post( $post_values, true );
+		} else {
+			$post_id = wp_insert_post( $post_values, true );
+		}
+		if ( is_wp_error( $post_id ) || ! $post_id ) {
+			continue;
+		}
+		$type = sanitize_text_field( isset( $project['type'] ) ? $project['type'] : 'Residential' );
+		wp_set_object_terms( $post_id, $type, 'rivross_property_type' );
+		$meta = array();
+		foreach ( rivross_property_fields() as $key => $field ) {
+			if ( ! array_key_exists( $key, $project ) ) {
+				continue;
+			}
+			$value = $project[ $key ];
+			if ( 'image' === $key || 'hero_image' === $key ) {
+				$value = $image_url;
+			} elseif ( 'floor_plans' === $key ) {
+				$plan_urls = array();
+				$plan_labels = array();
+				foreach ( (array) $value as $plan ) {
+					$plan_path = is_array( $plan ) && isset( $plan['image'] ) ? ltrim( (string) $plan['image'], '/' ) : ltrim( (string) $plan, '/' );
+					$plan_label = is_array( $plan ) && isset( $plan['label'] ) ? sanitize_text_field( $plan['label'] ) : '';
+					$plan_url = $plan_path && file_exists( get_template_directory() . '/' . $plan_path ) ? get_theme_file_uri( '/' . $plan_path ) : esc_url_raw( $plan_path );
+					if ( $plan_url ) {
+						$plan_urls[] = $plan_url;
+						$plan_labels[] = $plan_label;
+					}
+				}
+				$value = implode( "\n", $plan_urls );
+				$meta['floor_plan_labels'] = implode( "\n", $plan_labels );
+			} elseif ( 'floor_plan_labels' === $key ) {
+				$value = sanitize_textarea_field( implode( "\n", array_map( 'sanitize_text_field', (array) $value ) ) );
+			} elseif ( 'source_url' === $key ) {
+				$value = isset( $project['source_url'] ) ? esc_url_raw( $project['source_url'] ) : '';
+			} elseif ( 'price_value' === $key ) {
+				$value = is_numeric( $value ) ? (string) max( 0, (float) $value ) : '';
+			} elseif ( 'type' === $key ) {
+				$value = $type;
+			} elseif ( 'status' === $key ) {
+				$options = $field['options'];
+				$value = in_array( $value, $options, true ) ? $value : 'Not stated';
+			} elseif ( 'url' === $field['type'] ) {
+				$value = esc_url_raw( $value );
+			} elseif ( 'textarea' === $field['type'] ) {
+				$value = in_array( $key, array( 'gallery', 'floor_plans' ), true ) ? rivross_sanitize_gallery_urls( $value ) : sanitize_textarea_field( $value );
+			} else {
+				$value = sanitize_text_field( (string) $value );
+			}
+			$meta[ $key ] = $value;
+		}
+		$meta['image'] = $image_url;
+		$meta['hero_image'] = $image_url;
+		$meta['gallery'] = '';
+		$meta['sort_order'] = (string) ( $imported_count + 1 );
+		foreach ( $meta as $key => $value ) {
+			if ( '' === $value ) {
+				delete_post_meta( $post_id, '_rivross_property_' . $key );
+			} else {
+				update_post_meta( $post_id, '_rivross_property_' . $key, $value );
+			}
+		}
+		$imported_slugs[] = $slug;
+		$imported_count++;
+	}
+	if ( 10 !== $imported_count ) {
+		return;
+	}
+	$published_properties = get_posts(
+		array(
+			'post_type'      => 'rivross_property',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'all',
+		)
+	);
+	foreach ( $published_properties as $old_property ) {
+		if ( ! in_array( $old_property->post_name, $imported_slugs, true ) ) {
+			wp_update_post( array( 'ID' => $old_property->ID, 'post_status' => 'draft' ) );
+		}
+	}
+	$hero_path = isset( $projects[0]['image'] ) ? '/' . ltrim( (string) $projects[0]['image'], '/' ) : '';
+	if ( $hero_path && file_exists( get_template_directory() . $hero_path ) ) {
+		set_theme_mod( 'rivross_real_estate_hero_image', get_theme_file_uri( $hero_path ) );
+	}
+	update_option( 'rivross_pdf_portfolio_imported', $version );
+}
+add_action( 'init', 'rivross_import_pdf_portfolio_projects', 40 );
 
 /**
  * Move imported At-a-Glance lines into the editable structured fields once.

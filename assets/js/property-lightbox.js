@@ -47,7 +47,7 @@
 	}
 
 	function open(item) {
-		var gallery = item.closest('.property-gallery');
+		var gallery = item.closest('.property-gallery, .property-floor-plan');
 		activeItems = gallery ? Array.prototype.slice.call(gallery.querySelectorAll('[data-property-lightbox]')) : [item];
 		activeIndex = Math.max(0, activeItems.indexOf(item));
 		lastTrigger = item;

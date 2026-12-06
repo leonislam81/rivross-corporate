@@ -292,28 +292,19 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 						$property_status = rivross_property_meta( $property_id, 'status' );
 						$property_size = rivross_property_meta( $property_id, 'size' );
 						$property_bedrooms = rivross_property_meta( $property_id, 'bedrooms' );
+						$property_image_label = rivross_property_meta( $property_id, 'image_type', "Artist's Impression" );
+						$property_price_basis = rivross_property_meta( $property_id, 'price_basis' );
 						if ( in_array( strtolower( trim( (string) $property_bedrooms ) ), array( '', 'n/a', 'na', '-' ), true ) ) { $property_bedrooms = ''; }
+						if ( 'Not stated' === $property_status ) { $property_status = ''; }
 						?>
 						<article class="property-card property-card--featured">
-							<a class="property-card__image-link" href="<?php echo esc_url( $property_url ); ?>"><img src="<?php echo esc_url( rivross_property_image_url( $property_id ) ); ?>" alt="<?php echo esc_attr( get_the_title( $property_id ) ); ?>" loading="lazy"><span class="property-card__image-shade" aria-hidden="true"></span><span class="property-card__tag"><?php echo esc_html( $property_type ); ?></span><?php if ( $property_status ) : ?><span class="property-card__status"><?php echo esc_html( $property_status ); ?></span><?php endif; ?></a>
-							<div class="property-card__body"><h3><a href="<?php echo esc_url( $property_url ); ?>"><?php echo esc_html( get_the_title( $property_id ) ); ?></a></h3><p><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( rivross_property_meta( $property_id, 'location' ) ); ?></p><?php if ( $property_size || $property_bedrooms ) : ?><div class="property-card__specs"><?php if ( $property_size ) : ?><span><?php echo rivross_icon( 'ruler' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $property_size ); ?></span><?php endif; ?><?php if ( $property_bedrooms ) : ?><span><?php echo rivross_icon( 'bed' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $property_bedrooms ); ?> beds</span><?php endif; ?></div><?php endif; ?><div class="property-card__footer"><strong><?php echo esc_html( rivross_property_meta( $property_id, 'price' ) ); ?></strong><a class="property-card__cta" href="<?php echo esc_url( $property_url ); ?>"><?php esc_html_e( 'View Details', 'rivross-corporate' ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div></div>
+							<a class="property-card__image-link" href="<?php echo esc_url( $property_url ); ?>"><img src="<?php echo esc_url( rivross_property_image_url( $property_id ) ); ?>" alt="<?php echo esc_attr( get_the_title( $property_id ) . ' — ' . $property_image_label ); ?>" loading="lazy"><span class="property-card__image-shade" aria-hidden="true"></span><span class="property-card__tag"><?php echo esc_html( $property_type ); ?></span><?php if ( $property_status ) : ?><span class="property-card__status"><?php echo esc_html( $property_status ); ?></span><?php endif; ?><span class="property-card__disclosure"><?php echo esc_html( $property_image_label ); ?></span></a>
+							<div class="property-card__body"><h3><a href="<?php echo esc_url( $property_url ); ?>"><?php echo esc_html( get_the_title( $property_id ) ); ?></a></h3><p><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( rivross_property_meta( $property_id, 'location' ) ); ?></p><?php if ( $property_size || $property_bedrooms ) : ?><div class="property-card__specs"><?php if ( $property_size ) : ?><span><?php echo rivross_icon( 'ruler' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $property_size ); ?></span><?php endif; ?><?php if ( $property_bedrooms ) : ?><span><?php echo rivross_icon( 'bed' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $property_bedrooms ); ?> beds</span><?php endif; ?></div><?php endif; ?><div class="property-card__footer"><strong><?php echo esc_html( rivross_property_meta( $property_id, 'price' ) ); ?></strong><?php if ( $property_price_basis ) : ?><small class="property-card__price-note"><?php echo esc_html( $property_price_basis ); ?></small><?php endif; ?><a class="property-card__cta" href="<?php echo esc_url( $property_url ); ?>"><?php esc_html_e( 'View Details', 'rivross-corporate' ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div></div>
 						</article>
 						<?php
 					endforeach;
 				else :
-					$property_fallbacks = array(
-						array( 'business-real-estate.png', 'Apartment', 'Rivross Lake View Residence', 'Uttara, Dhaka', 'BDT 6,500 /sqft' ),
-						array( 'property-tower.png', 'Apartment', 'Rivross Green Heights', 'Bashundhara, Dhaka', 'BDT 7,200 /sqft' ),
-						array( 'property-tower.png', 'Commercial', 'Rivross Corporate Tower', 'Gulshan, Dhaka', 'BDT 18,000 /sqft' ),
-					);
-					foreach ( $property_fallbacks as $property ) :
-						?>
-						<article class="property-card property-card--featured">
-							<a class="property-card__image-link" href="<?php echo esc_url( home_url( '/real-estate/' ) ); ?>"><img src="<?php echo esc_url( $image_uri . $property[0] ); ?>" alt="<?php echo esc_attr( $property[2] ); ?>" loading="lazy"><span class="property-card__image-shade" aria-hidden="true"></span><span class="property-card__tag"><?php echo esc_html( $property[1] ); ?></span></a>
-							<div class="property-card__body"><h3><?php echo esc_html( $property[2] ); ?></h3><p><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $property[3] ); ?></p><div class="property-card__footer"><strong><?php echo esc_html( $property[4] ); ?></strong><a class="property-card__cta" href="<?php echo esc_url( home_url( '/real-estate/' ) ); ?>"><?php esc_html_e( 'View Details', 'rivross-corporate' ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div></div>
-						</article>
-						<?php
-					endforeach;
+					?><div class="property-empty"><p><?php esc_html_e( 'New property listings will appear here soon.', 'rivross-corporate' ); ?></p><a href="<?php echo esc_url( home_url( '/real-estate/' ) ); ?>"><?php esc_html_e( 'View all properties', 'rivross-corporate' ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div><?php
 				endif;
 				?>
 			</div>

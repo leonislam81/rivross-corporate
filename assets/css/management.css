@@ -18,8 +18,8 @@
 .management-section__heading h2 { margin: .35rem 0 .6rem; font-size: clamp(2.2rem, 4vw, 3.35rem); }
 .management-section__heading p { margin: 0 auto; color: var(--rivross-color-muted); font-size: .86rem; line-height: 1.75; white-space: pre-line; }
 .management-heading-rule { display: block; width: 66px; height: 2px; margin: 0 auto 1rem; background: var(--rivross-color-gold); }
-.management-team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.management-leader-card { overflow: hidden; border: 1px solid var(--rivross-color-line); border-radius: var(--rivross-radius-md); background: #fff; box-shadow: 0 8px 24px rgba(6,26,54,.035); }
+.management-team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.management-leader-card { flex: 0 1 320px; width: 100%; max-width: 320px; overflow: hidden; border: 1px solid var(--rivross-color-line); border-radius: var(--rivross-radius-md); background: #fff; box-shadow: 0 8px 24px rgba(6,26,54,.035); }
 .management-leader-card__media { aspect-ratio: 4 / 5; overflow: hidden; background: #eef0f2; }
 .management-leader-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .management-leader-card__body { display: flex; flex-direction: column; padding: 1rem 1rem 1.05rem; }
@@ -50,13 +50,12 @@
 .management-page-cta p { margin: 0; color: rgba(255,255,255,.8); font-size: .84rem; white-space: pre-line; }
 .management-page-cta__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .7rem; }
 
-@media (max-width: 1000px) { .management-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .management-stat { padding-inline: .8rem; } }
+@media (max-width: 1000px) { .management-stat { padding-inline: .8rem; } }
 @media (max-width: 782px) {
   .management-hero, .management-hero__inner { min-height: 430px; }
   .management-hero::before { background: linear-gradient(90deg, rgba(6,26,54,.98), rgba(6,26,54,.8) 65%, rgba(6,26,54,.42)); }
   .management-hero::after { left: 58%; width: 100px; }
   .management-hero__inner { justify-content: flex-end; padding-bottom: 3.2rem; }
-  .management-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .management-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .management-stat { justify-content: flex-start; border-bottom: 1px solid rgba(255,255,255,.2); }
   .management-stat:nth-child(2) { border-right: 0; }
@@ -66,7 +65,8 @@
   .management-page-cta__actions { justify-content: flex-start; }
 }
 @media (max-width: 520px) {
-  .management-team-grid, .management-stats__grid { grid-template-columns: 1fr; }
+  .management-stats__grid { grid-template-columns: 1fr; }
+  .management-leader-card { flex-basis: 100%; max-width: 420px; }
   .management-stat, .management-stat:nth-child(2), .management-stat:nth-last-child(-n+2) { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
   .management-stat:last-child { border-bottom: 0; }
   .management-page-cta__actions .rivross-button { width: 100%; }

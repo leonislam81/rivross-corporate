@@ -1073,7 +1073,7 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_contact_hero_description' => array( "We're here to answer your questions, listen to your ideas and help you find the perfect solution for your real estate needs.", __( 'Hero Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
 		'rivross_contact_call_icon'         => array( 'phone', __( 'Call Card Icon', 'rivross-corporate' ), 'select', 'rivross_sanitize_icon_choice' ),
 		'rivross_contact_call_title'       => array( 'Call Us', __( 'Call Card Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_contact_call_phone'       => array( '01796-565279', __( 'Call Card Phone', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
+		'rivross_contact_call_phone'       => array( '01928-408736 / 01722-578568', __( 'Call Card Phone', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_call_meta'        => array( 'Sat - Thu (10:00 AM - 07:00 PM)', __( 'Call Card Supporting Text', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_email_icon'        => array( 'mail', __( 'Email Card Icon', 'rivross-corporate' ), 'select', 'rivross_sanitize_icon_choice' ),
 		'rivross_contact_email_title'      => array( 'Email Us', __( 'Email Card Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
@@ -1081,7 +1081,7 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_contact_email_meta'       => array( 'We reply within 24 hours', __( 'Email Card Supporting Text', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_visit_icon'        => array( 'pin', __( 'Visit Card Icon', 'rivross-corporate' ), 'select', 'rivross_sanitize_icon_choice' ),
 		'rivross_contact_visit_title'      => array( 'Visit Us', __( 'Visit Card Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_contact_visit_address'    => array( '3/3 Matirari, Jamebagh, Jurabagh, Dhaka-1204, Bangladesh', __( 'Visit Card Address', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
+		'rivross_contact_visit_address'    => array( 'Mirpur DOHS, Avenue 3, Road No. 10, House No. 178, Dhaka, Bangladesh', __( 'Visit Card Address', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
 		'rivross_contact_visit_meta'       => array( '', __( 'Visit Card Supporting Text', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_hours_icon'        => array( 'clock', __( 'Hours Card Icon', 'rivross-corporate' ), 'select', 'rivross_sanitize_icon_choice' ),
 		'rivross_contact_hours_title'      => array( 'Office Hours', __( 'Hours Card Title', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
@@ -1090,8 +1090,8 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_contact_form_heading'     => array( 'Send Us a Message', __( 'Form Section Heading', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_form_privacy'     => array( 'Your information is safe with us. We respect your privacy.', __( 'Form Privacy Note', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_map_label'        => array( 'Our Office Location', __( 'Map Section Heading', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
-		'rivross_contact_map_address'      => array( '3/3 Matirari, Jamebagh, Jurabagh, Dhaka-1204, Bangladesh', __( 'Map Address', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
-		'rivross_contact_map_url'          => array( 'https://maps.google.com/?q=Jatrabari,Dhaka', __( 'Get Directions URL', 'rivross-corporate' ), 'url', 'esc_url_raw' ),
+		'rivross_contact_map_address'      => array( 'Mirpur DOHS, Avenue 3, Road No. 10, House No. 178, Dhaka, Bangladesh', __( 'Map Address', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
+		'rivross_contact_map_url'          => array( 'https://maps.google.com/?q=Mirpur+DOHS%2C+Avenue+3%2C+Road+No.+10%2C+House+No.+178%2C+Dhaka%2C+Bangladesh', __( 'Get Directions URL', 'rivross-corporate' ), 'url', 'esc_url_raw' ),
 		'rivross_contact_faq_eyebrow'      => array( 'FAQ', __( 'FAQ Eyebrow', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_faq_heading'      => array( 'Frequently Asked Questions', __( 'FAQ Heading', 'rivross-corporate' ), 'text', 'sanitize_text_field' ),
 		'rivross_contact_faq_description'  => array( 'Find quick answers to common questions about our services and processes.', __( 'FAQ Description', 'rivross-corporate' ), 'textarea', 'sanitize_textarea_field' ),
@@ -1659,9 +1659,9 @@ function rivross_customize_register( $wp_customize ) {
 
 	$footer_fields = array(
 		'rivross_footer_description' => array( 'A diversified business organization committed to delivering value through multiple sectors and creating opportunities for everyone.', __( 'Footer Description', 'rivross-corporate' ), 'textarea' ),
-		'rivross_contact_address'    => array( '3/3 Matuail Junglebari, Jatrabari, Dhaka-1362, Bangladesh', __( 'Office Address', 'rivross-corporate' ), 'textarea' ),
+		'rivross_contact_address'    => array( 'Mirpur DOHS, Avenue 3, Road No. 10, House No. 178, Dhaka, Bangladesh', __( 'Office Address', 'rivross-corporate' ), 'textarea' ),
 		'rivross_contact_email'      => array( 'rivrossgroup@gmail.com', __( 'Contact Email', 'rivross-corporate' ), 'email' ),
-		'rivross_contact_phone'      => array( '01796-566279', __( 'Contact Phone', 'rivross-corporate' ), 'text' ),
+		'rivross_contact_phone'      => array( '01928-408736 / 01722-578568', __( 'Contact Phone', 'rivross-corporate' ), 'text' ),
 	);
 
 	foreach ( $footer_fields as $setting_id => $field ) {

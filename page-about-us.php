@@ -28,9 +28,10 @@ $intro_button_label = get_theme_mod( 'rivross_about_intro_button_label', __( 'Do
 $intro_button_url   = get_theme_mod( 'rivross_about_intro_button_url', '#contact' );
 
 $about_email        = get_theme_mod( 'rivross_contact_email', 'rivrossgroup@gmail.com' );
-$about_phone        = get_theme_mod( 'rivross_contact_phone', '01796-566279' );
-$about_visit        = get_theme_mod( 'rivross_contact_visit_address', get_theme_mod( 'rivross_contact_address', '3/3 Matuail Junglebari, Jatrabari, Dhaka-1362, Bangladesh' ) );
-$about_map_url      = get_theme_mod( 'rivross_contact_map_url', 'https://maps.google.com/?q=Jatrabari,Dhaka' );
+$about_phones       = rivross_contact_phone_numbers( get_theme_mod( 'rivross_contact_phone', '01928-408736 / 01722-578568' ) );
+$about_phone        = implode( ' / ', $about_phones );
+$about_visit        = get_theme_mod( 'rivross_contact_visit_address', get_theme_mod( 'rivross_contact_address', 'Mirpur DOHS, Avenue 3, Road No. 10, House No. 178, Dhaka, Bangladesh' ) );
+$about_map_url      = get_theme_mod( 'rivross_contact_map_url', 'https://maps.google.com/?q=Mirpur+DOHS%2C+Avenue+3%2C+Road+No.+10%2C+House+No.+178%2C+Dhaka%2C+Bangladesh' );
 $about_socials      = array();
 foreach ( array( 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'instagram' => 'Instagram' ) as $social_key => $social_label ) {
 	$about_socials[ $social_key ] = array(
@@ -134,7 +135,7 @@ $dynamic_leaders         = $dynamic_leaders_enabled && function_exists( 'rivross
 				<span class="about-contact-card__icon"><?php echo rivross_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<span class="about-contact-card__copy"><small><?php esc_html_e( 'Email Us', 'rivross-corporate' ); ?></small><strong><?php echo esc_html( $about_email ); ?></strong><em><?php esc_html_e( 'We reply within 24 hours', 'rivross-corporate' ); ?></em></span>
 			</a>
-			<a class="about-contact-card" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $about_phone ) ); ?>">
+			<a class="about-contact-card" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', isset( $about_phones[0] ) ? $about_phones[0] : '' ) ); ?>">
 				<span class="about-contact-card__icon"><?php echo rivross_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<span class="about-contact-card__copy"><small><?php esc_html_e( 'Call Us', 'rivross-corporate' ); ?></small><strong><?php echo esc_html( $about_phone ); ?></strong><em><?php esc_html_e( 'Saturday – Thursday · 10:00 AM – 07:00 PM', 'rivross-corporate' ); ?></em></span>
 			</a>

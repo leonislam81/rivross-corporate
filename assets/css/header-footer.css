@@ -330,6 +330,13 @@
   color: var(--rivross-color-gold);
 }
 
+.footer-contact__phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.2rem;
+}
+
 .footer-socials {
   display: flex;
   gap: 0.55rem;

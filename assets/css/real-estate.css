@@ -21,3 +21,49 @@
 @media (max-width:760px){.property-lightbox{padding:.75rem}.property-lightbox__dialog{height:88vh}.property-lightbox__figure{max-width:calc(100% - 1.5rem)}.property-lightbox__image{max-height:calc(88vh - 5rem)}.property-lightbox__close{top:.2rem;right:.2rem}.property-lightbox__nav{top:auto;bottom:.2rem;transform:none}.property-lightbox__nav--prev{left:calc(50% - 54px)}.property-lightbox__nav--next{right:calc(50% - 54px)}.property-lightbox__counter{bottom:.65rem}.property-lightbox__caption{font-size:.7rem}}
 .property-single-feature{background:#f3f6f8}.property-single-feature img{height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}.property-gallery__grid img{background:#f3f6f8;object-fit:contain}
 
+/* Brochure and conceptual layouts share a restrained, consistent image frame. */
+.property-floor-plan__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.property-floor-plan__item{min-width:0;overflow:hidden;border:1px solid var(--rivross-color-line);border-radius:7px;background:#fff;box-shadow:0 8px 22px rgba(8,28,55,.045)}
+.property-floor-plan__item .property-image-trigger{position:relative;display:grid;aspect-ratio:4/3;place-items:center;overflow:hidden;background:#f5f7f7}
+.property-floor-plan__item .property-image-trigger>img{display:block;width:100%;height:100%;max-height:none;padding:.35rem;object-fit:contain;border:0;border-radius:0;background:#f5f7f7;transition:transform .3s ease}
+.property-floor-plan__item .property-image-trigger:hover>img{transform:scale(1.025)}
+.property-floor-plan__zoom{position:absolute;right:.7rem;bottom:.7rem;display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(7,29,57,.8);color:#fff;font-size:1.1rem;line-height:1}
+.property-floor-plan__caption{margin:0;padding:.75rem .9rem;color:var(--rivross-color-ink);font-size:.75rem;font-weight:600;line-height:1.5}
+@media (max-width:760px){.property-floor-plan__grid{grid-template-columns:1fr}}
+
+/* Portfolio imagery is generated at 3:2, so preserve its full frame on every property surface. */
+.property-card__media,
+#properties .property-card__image-link,
+.property-related .property-card__media{aspect-ratio:3/2}
+.property-card__media img,
+#properties .property-card__image-link img,
+.property-related .property-card__media img{object-fit:contain;background:#f3f6f8}
+.property-card__disclosure,
+.property-image-disclosure,
+.property-hero__image-disclosure{position:absolute;z-index:2;padding:.35rem .55rem;border:1px solid rgba(255,255,255,.3);border-radius:3px;background:rgba(6,26,54,.82);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.03em;line-height:1.2}
+.property-card__disclosure{right:.6rem;bottom:.6rem}
+.property-image-disclosure{right:.75rem;bottom:.75rem}
+.property-hero__image-disclosure{right:max(1rem,calc((100vw - 1240px)/2));bottom:1rem}
+.property-brochure-disclaimer{margin:0 0 1rem;padding:.7rem .85rem;border-left:3px solid var(--rivross-color-gold);background:#f7f8fa;color:var(--rivross-color-muted);font-size:.72rem;line-height:1.55}
+.property-card__price-note{display:block;margin-top:-.45rem;color:var(--rivross-color-muted);font-size:.64rem;line-height:1.45}
+.property-single-aside__price-label{display:block;margin-bottom:.45rem;color:#e8b13d;font-size:.67rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.property-single-aside__price{display:block;margin-bottom:.45rem;color:#fff;font-size:1.18rem;line-height:1.4}
+.property-single-aside .property-single-aside__price-note{margin:0 0 1.2rem;color:rgba(255,255,255,.72);font-size:.68rem;line-height:1.55}
+.property-single-aside__phone{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;color:#fff;font-size:.8rem;font-weight:700}
+.property-highlights,.property-unit-options{margin-top:2.25rem}
+.property-highlights h2,.property-unit-options h2{margin:0 0 .85rem;color:var(--rivross-color-navy);font-family:var(--rivross-font-display);font-size:1.8rem}
+.property-highlights ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:0;padding:0;list-style:none}
+.property-highlights li{display:flex;gap:.5rem;align-items:flex-start;padding:.7rem .75rem;border:1px solid var(--rivross-color-line);border-radius:4px;color:var(--rivross-color-ink);font-size:.72rem;line-height:1.5}
+.property-highlights li>span{display:grid;width:1.15rem;height:1.15rem;flex:none;place-items:center;border-radius:50%;background:rgba(226,170,49,.16);color:var(--rivross-color-gold)}
+.property-highlights li .rivross-icon{width:.72rem;height:.72rem}
+.property-unit-options p{margin:0;padding:.65rem .75rem;border:1px solid var(--rivross-color-line);border-bottom:0;color:var(--rivross-color-muted);font-size:.74rem;line-height:1.6}
+.property-unit-options p:first-of-type{border-radius:4px 4px 0 0}
+.property-unit-options p:last-of-type{border-bottom:1px solid var(--rivross-color-line);border-radius:0 0 4px 4px}
+@media (max-width:760px){.property-highlights ul{grid-template-columns:1fr}.property-hero__image-disclosure{right:1rem;bottom:.75rem}}
+
+/* Make the brochure note concise and prevent the sidebar contact icon from stretching. */
+.property-brochure-disclaimer{display:block;width:fit-content;max-width:min(100%,78ch);box-sizing:border-box;margin:.35rem 0 .9rem;padding:.5rem .72rem;border-left:2px solid var(--rivross-color-gold);border-radius:0 5px 5px 0;background:#f7f8fa;font-size:.72rem;line-height:1.5}
+.property-single-aside__phone{width:100%;min-width:0;box-sizing:border-box;justify-content:center;gap:.75rem;flex-wrap:nowrap;white-space:nowrap;font-size:.9rem;line-height:1.3}
+.property-single-aside__phone .rivross-icon{display:block;width:1.15rem!important;height:1.15rem!important;max-width:1.15rem;flex:0 0 1.15rem;overflow:visible}
+.property-single-feature .property-image-trigger{position:relative}
+
