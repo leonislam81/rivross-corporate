@@ -39,6 +39,11 @@
 #properties .property-card__image-link img,
 .property-related .property-card__media img{object-fit:contain;background:#f3f6f8}
 .property-card__price-note{display:block;margin-top:-.45rem;color:var(--rivross-color-muted);font-size:.64rem;line-height:1.45}
+
+.property-grid{align-items:stretch}
+.property-grid>.property-card{display:flex;flex-direction:column}
+.property-grid>.property-card .property-card__body{display:flex;flex:1;flex-direction:column}
+.property-grid>.property-card .property-card__link{align-self:flex-start;margin-top:auto}
 .property-single-aside__price-label{display:block;margin-bottom:.45rem;color:#e8b13d;font-size:.67rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .property-single-aside__price{display:block;margin-bottom:.45rem;color:#fff;font-size:1.18rem;line-height:1.4}
 .property-single-aside .property-single-aside__price-note{margin:0 0 1.2rem;color:rgba(255,255,255,.72);font-size:.68rem;line-height:1.55}
