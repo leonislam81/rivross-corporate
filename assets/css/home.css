@@ -1577,6 +1577,6 @@
 #properties .property-card__footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .65rem;align-items:end;margin-top:auto;padding-top:1rem}
 #properties .property-card__footer>strong{grid-column:1;grid-row:1;color:#b97908;font-size:.8rem;line-height:1.45}
 #properties .property-card__price-note{grid-column:1;grid-row:2;margin:0;color:var(--rivross-color-muted);font-size:.61rem;line-height:1.4}
-#properties .property-card__cta{grid-column:2;grid-row:1 / span 2;align-self:end;justify-content:center;gap:.4rem;min-height:38px;padding:.5rem .68rem;border:1px solid var(--rivross-color-line);border-radius:999px;background:#fff;font-size:.61rem;white-space:nowrap;transition:color .2s ease,background .2s ease,border-color .2s ease}
+#properties .property-card__cta{box-sizing:border-box;grid-column:2;grid-row:1 / span 2;align-self:end;justify-content:center;gap:.32rem;min-height:31px;padding:.28rem .48rem;border:1px solid var(--rivross-color-line);border-radius:6px;background:#fff;font-size:.57rem;line-height:1.1;letter-spacing:.025em;white-space:nowrap;transition:color .2s ease,background .2s ease,border-color .2s ease}
 #properties .property-card__cta:hover,#properties .property-card__cta:focus-visible{border-color:var(--rivross-color-navy);background:var(--rivross-color-navy);color:#fff}
 @media(max-width:600px){#properties .property-card__image-link{aspect-ratio:1.58}}
