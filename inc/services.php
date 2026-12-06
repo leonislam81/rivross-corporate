@@ -68,6 +68,7 @@ function rivross_service_fields() {
 		'tagline'      => array( 'label' => __( 'Short Tagline', 'rivross-corporate' ), 'type' => 'text' ),
 		'intro'        => array( 'label' => __( 'Short Introduction', 'rivross-corporate' ), 'type' => 'textarea' ),
 		'highlights'   => array( 'label' => __( 'What We Deliver', 'rivross-corporate' ), 'type' => 'textarea' ),
+		'item_descriptions' => array( 'label' => __( 'Service Item Descriptions', 'rivross-corporate' ), 'type' => 'textarea' ),
 		'process'      => array( 'label' => __( 'Our Process', 'rivross-corporate' ), 'type' => 'textarea' ),
 		'image'        => array( 'label' => __( 'Service Image', 'rivross-corporate' ), 'type' => 'url' ),
 		'gallery'      => array( 'label' => __( 'Gallery Images', 'rivross-corporate' ), 'type' => 'textarea' ),
@@ -115,6 +116,9 @@ function rivross_service_meta_box_html( $post ) {
 				echo '<textarea class="large-text rivross-media-input rivross-media-gallery" rows="4" id="rivross_service_' . esc_attr( $key ) . '" name="rivross_service_' . esc_attr( $key ) . '">' . esc_textarea( $value ) . '</textarea><p><button type="button" class="button rivross-media-button" data-target="rivross_service_' . esc_attr( $key ) . '" data-multiple="1">' . esc_html__( 'Choose / Upload Images', 'rivross-corporate' ) . '</button> <button type="button" class="button rivross-media-clear" data-target="rivross_service_' . esc_attr( $key ) . '">' . esc_html__( 'Clear Gallery', 'rivross-corporate' ) . '</button></p><div class="rivross-media-preview" data-preview-for="rivross_service_' . esc_attr( $key ) . '" style="display:none;max-width:600px;margin-top:8px;"></div>';
 			} else {
 				echo '<textarea class="large-text" rows="4" id="rivross_service_' . esc_attr( $key ) . '" name="rivross_service_' . esc_attr( $key ) . '">' . esc_textarea( $value ) . '</textarea>';
+				if ( 'item_descriptions' === $key ) {
+					echo '<p class="description">' . esc_html__( 'Enter one short description per line, in the same order as What We Deliver. Each line appears under its matching service item on the single-service page.', 'rivross-corporate' ) . '</p>';
+				}
 			}
 		} elseif ( 'image' === $key ) {
 			echo '<input class="regular-text rivross-media-input" type="url" id="rivross_service_' . esc_attr( $key ) . '" name="rivross_service_' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '"> <button type="button" class="button rivross-media-button" data-target="rivross_service_' . esc_attr( $key ) . '">' . esc_html__( 'Choose / Upload Image', 'rivross-corporate' ) . '</button> <button type="button" class="button rivross-media-clear" data-target="rivross_service_' . esc_attr( $key ) . '">' . esc_html__( 'Clear', 'rivross-corporate' ) . '</button><div class="rivross-media-preview" data-preview-for="rivross_service_' . esc_attr( $key ) . '" style="display:none;max-width:180px;margin-top:8px;"></div>';
@@ -408,6 +412,92 @@ function rivross_migrate_services_catalogue() {
 	update_option( 'rivross_services_catalogue_version', $migration_version );
 }
 add_action( 'init', 'rivross_migrate_services_catalogue', 31 );
+
+/** Add starter explanations only where an editor has not already entered them. */
+function rivross_backfill_service_item_descriptions() {
+	$migration_version = '2026-12-service-item-descriptions-v1';
+	if ( get_option( 'rivross_service_item_descriptions_version' ) === $migration_version ) {
+		return;
+	}
+
+	$descriptions = array(
+		'architectural-finishing-services' => array(
+			'Surface leveling and plaster finishing to prepare walls for their selected final treatment.',
+			'Layout and installation of tiles across floors and walls in the agreed rooms and spaces.',
+			'Marble and granite work for the surfaces specified in the project scope.',
+			'Paint finishes for interior rooms and exterior surfaces, based on the selected materials and scope.',
+			'Putty, polishing and related finishing work to prepare surfaces for their final appearance.',
+			'Gypsum and false-ceiling elements fitted as part of the interior ceiling finish.',
+		),
+		'electrical-services' => array(
+			'Installation of electrical wiring for the rooms and building areas included in the agreed scope.',
+			'Switches, sockets and electrical fittings selected for the layout and intended use of each space.',
+			'Distribution boards and circuit breakers arranged for the specified electrical installation.',
+			'Lighting fixtures and connections installed according to the selected layout.',
+			'Generator supply and installation coordinated with the building power requirements.',
+			'Substation and IPS supply or installation for the power needs defined for the project.',
+		),
+		'plumbing-sanitary-services' => array(
+			'Water supply pipework arranged for the fixtures and areas included in the building scope.',
+			'Drainage and wastewater pipework for the specified rooms and connections.',
+			'Bathroom fittings selected and installed to suit the agreed fixture layout.',
+			'Commode, basin and shower installation coordinated with the bathroom layout and plumbing connections.',
+			'Water pump supply and installation based on the building water-supply requirements.',
+			'Water reservoir systems sized and arranged according to the project requirements.',
+		),
+		'mechanical-specialized-services' => array(
+			'Lift supply and installation coordinated with the building and lift-shaft requirements.',
+			'Heating, ventilation and air-conditioning equipment for the specified building areas.',
+			'Firefighting equipment and system components included in the agreed building scope.',
+			'Fire alarm devices and connections arranged for the specified building areas.',
+			'CCTV cameras and related security-system components positioned for the agreed coverage.',
+			'Intercom and networking connections planned for the required rooms or common areas.',
+		),
+		'doors-windows-exterior-services' => array(
+			'Aluminium and glass work for the openings and glazed areas identified in the project.',
+			'Thai aluminium window frames measured and installed for the specified openings.',
+			'Doors, locks and fittings selected to suit the opening and intended use.',
+			'Grill and steel work made for the locations and dimensions confirmed for the project.',
+			'Exterior facade work coordinated with the building design and specified materials.',
+			'Waterproofing applied to the areas and surfaces included in the agreed scope.',
+		),
+		'interior-external-development-services' => array(
+			'Interior design planning followed by implementation of the approved room and finish selections.',
+			'Kitchen cabinets fitted to the agreed kitchen layout, storage needs and finish selection.',
+			'Wardrobe installation planned around the room dimensions and selected storage layout.',
+			'Boundary wall construction according to the site layout and agreed scope.',
+			'Driveway and parking development arranged for the property access and parking layout.',
+			'Rooftop development and landscaping planned for the available outdoor area.',
+		),
+		'building-management-security-services' => array(
+			'Security guard staffing arranged for the property locations and coverage requested.',
+			'Building manager support for day-to-day coordination of the property.',
+			'Management and support staff roles arranged around the operating needs of the property.',
+		),
+		'additional-city-services' => array(
+			'Fire and safety support for the building requirements included in the agreed scope.',
+			'Cleaning staff service for the areas and schedule requested for the property.',
+			'Electromechanical service covering the building equipment identified for the work.',
+			'Plumbing service for the water, drainage or fixture needs included in the request.',
+			'Interior service for the room improvements or finishing work specified for the property.',
+			'Lift service for the lift-related work identified for the building.',
+			'CCTV service for the camera or related security-system requirements identified.',
+			'Security guard service for the staffing and coverage requested by the property.',
+			'Internet service coordinated for the connectivity requirements specified for the site.',
+		),
+	);
+
+	foreach ( $descriptions as $slug => $items ) {
+		$service = get_page_by_path( $slug, OBJECT, 'rivross_service' );
+		if ( ! $service || '' !== get_post_meta( $service->ID, '_rivross_service_item_descriptions', true ) ) {
+			continue;
+		}
+		update_post_meta( $service->ID, '_rivross_service_item_descriptions', implode( "\n", $items ) );
+	}
+
+	update_option( 'rivross_service_item_descriptions_version', $migration_version );
+}
+add_action( 'init', 'rivross_backfill_service_item_descriptions', 32 );
 
 /** Redirect old starter service links to their updated single-service pages. */
 function rivross_redirect_legacy_service_slugs() {

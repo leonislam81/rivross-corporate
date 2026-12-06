@@ -121,11 +121,13 @@ Overview: A broad set of property and city support services spanning safety, cle
 
 ## Implementation notes
 
-- The current theme already has an editable `rivross_service` post type with title, excerpt, page body, featured image, category, tagline, introduction, highlights, process, image, gallery, inquiry URL, and display order fields.
+- The current theme already has an editable `rivross_service` post type with title, excerpt, page body, featured image, category, tagline, introduction, highlights, per-item descriptions, process, image, gallery, inquiry URL, and display order fields.
 - The existing local catalogue has eight starter posts. Migration updates these existing records rather than deleting and recreating them.
 - The provided reference graphics are inspiration and service-name sources only; generated page imagery will be clean photography without embedded text, logo, or watermark.
 - There are 48 individual line items across the eight groups.
 - The reference graphics do not specify a delivery process, so the process fields remain blank until RIVROSS confirms the correct steps; the editor can add them later.
+- The service editor's `Service Item Descriptions` field uses one line per item in the same order as `What We Deliver`. Single-service pages render each explanation under its matching item; an empty description line leaves that item title intact.
+- A one-time migration seeds concise, scope-qualified descriptions for the 48 listed items only when that service's description field is empty. Editors can replace or revise these descriptions in the dashboard without later theme updates overwriting them.
 
 ## Generated website imagery
 

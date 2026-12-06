@@ -12,7 +12,8 @@ while ( have_posts() ) :
 	$intro      = rivross_service_meta( $id, 'intro', get_the_excerpt() );
 	$gallery    = preg_split( '/\r\n|\r|\n|,/', (string) rivross_service_meta( $id, 'gallery' ) );
 	$gallery    = array_values( array_filter( array_map( 'trim', $gallery ) ) );
-	$highlights = array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) rivross_service_meta( $id, 'highlights' ) ) ) ) );
+	$highlights = array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) rivross_service_meta( $id, 'highlights' ) ) );
+	$item_descriptions = array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) rivross_service_meta( $id, 'item_descriptions' ) ) );
 	$process    = array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) rivross_service_meta( $id, 'process' ) ) ) ) );
 	$inquiry    = rivross_service_meta( $id, 'inquiry_url', home_url( '/contact-us/#contact-form' ) );
 ?>
@@ -51,11 +52,22 @@ while ( have_posts() ) :
 					<div class="services-single-copy"><?php the_content(); ?></div>
 				</section>
 
-				<?php if ( ! empty( $highlights ) ) : ?>
+				<?php if ( ! empty( array_filter( $highlights ) ) ) : ?>
 					<section class="services-detail-section">
-						<span class="rivross-eyebrow"><?php esc_html_e( 'Included services', 'rivross-corporate' ); ?></span>
+						<span class="rivross-eyebrow"><?php esc_html_e( 'What we deliver', 'rivross-corporate' ); ?></span>
 						<h2><?php esc_html_e( 'Explore the service scope.', 'rivross-corporate' ); ?></h2>
-						<ul class="services-check-list"><?php foreach ( $highlights as $item ) : ?><li><?php echo rivross_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $item ); ?></li><?php endforeach; ?></ul>
+						<div class="services-item-details">
+							<?php foreach ( $highlights as $index => $item ) : ?>
+								<?php if ( '' === $item ) { continue; } ?>
+								<article class="service-item-detail">
+									<span class="service-item-detail__number"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+									<div>
+										<h3><?php echo esc_html( $item ); ?></h3>
+										<?php if ( ! empty( $item_descriptions[ $index ] ) ) : ?><p><?php echo esc_html( $item_descriptions[ $index ] ); ?></p><?php endif; ?>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
 					</section>
 				<?php endif; ?>
 

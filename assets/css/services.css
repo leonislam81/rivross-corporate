@@ -236,3 +236,10 @@
 	.services-single-hero__media{aspect-ratio:1.25}
 }
 
+.services-item-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.service-item-detail{display:grid;grid-template-columns:34px minmax(0,1fr);gap:.75rem;align-items:start;min-height:100%;padding:1rem;border:1px solid #e0e6ed;border-radius:9px;background:linear-gradient(145deg,#fff 0%,#fbfcfd 100%);box-shadow:0 5px 16px rgba(6,26,54,.035)}
+.service-item-detail__number{display:grid;width:32px;height:32px;place-items:center;border:1px solid rgba(195,136,24,.24);border-radius:50%;background:#fbf4e7;color:#a87514;font-size:.68rem;font-weight:700}
+.service-item-detail h3{margin:.1rem 0 .35rem;color:var(--rivross-color-navy);font-size:.82rem;line-height:1.45}
+.service-item-detail p{margin:0;color:var(--rivross-color-muted);font-size:.74rem;line-height:1.7}
+@media (max-width:560px){.services-item-details{grid-template-columns:1fr}.service-item-detail{padding:.9rem}}
+
