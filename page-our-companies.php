@@ -14,7 +14,7 @@ $breadcrumb_home  = get_theme_mod( 'rivross_companies_breadcrumb_home', __( 'Hom
 $breadcrumb_page  = get_theme_mod( 'rivross_companies_breadcrumb_page', __( 'Our Companies', 'rivross-corporate' ) );
 $hero_line_1      = get_theme_mod( 'rivross_companies_hero_line_1', __( 'Our', 'rivross-corporate' ) );
 $hero_line_2      = get_theme_mod( 'rivross_companies_hero_line_2', __( 'Companies', 'rivross-corporate' ) );
-$hero_description = str_replace( '\\n', "\n", (string) get_theme_mod( 'rivross_companies_hero_description', __( 'RIVROSS Company Limited operates through diverse business verticals, each committed to excellence and driven by our core values.', 'rivross-corporate' ) ) );
+$hero_description = str_replace( '\\n', "\n", (string) get_theme_mod( 'rivross_companies_hero_description', __( 'RIVROSS GROUP operates through diverse business verticals, each committed to excellence and driven by our core values.', 'rivross-corporate' ) ) );
 
 $businesses = array(
 	array(

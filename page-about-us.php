@@ -18,7 +18,7 @@ $hero_description = str_replace( '\\n', "\n", (string) get_theme_mod( 'rivross_a
 
 $intro_eyebrow      = get_theme_mod( 'rivross_about_intro_eyebrow', __( 'Who We Are', 'rivross-corporate' ) );
 $intro_title        = str_replace( '\\n', "\n", (string) get_theme_mod( 'rivross_about_intro_title', __( "Building Businesses.\nCreating Opportunities.", 'rivross-corporate' ) ) );
-$intro_paragraph_1_default = __( 'RIVROSS Company Limited is a real estate-focused organization delivering property development, sales, investment and building services.', 'rivross-corporate' );
+$intro_paragraph_1_default = __( 'RIVROSS GROUP is a real estate-focused organization delivering property development, sales, investment and building services.', 'rivross-corporate' );
 $intro_paragraph_1  = get_theme_mod( 'rivross_about_intro_paragraph_1', $intro_paragraph_1_default );
 if ( preg_match( '/travel\s*&?\s*tourism|tea\s+business/i', (string) $intro_paragraph_1 ) ) {
 	$intro_paragraph_1 = $intro_paragraph_1_default;
@@ -65,7 +65,7 @@ $values = array(
 );
 
 $journey = array(
-	array( 'building', '2010', 'Foundation', 'RIVROSS Company Limited was founded with a vision to build lasting value.' ),
+	array( 'building', '2010', 'Foundation', 'RIVROSS GROUP was founded with a vision to build lasting value.' ),
 	array( 'handshake', '2012', 'First Partnerships', 'Established strategic partnerships and expanded our business network.' ),
 	array( 'building', '2015', 'Real Estate Growth', 'Expanded our real estate development, sales and investment capabilities.' ),
 	array( 'ruler', '2018', 'Service Expansion', 'Added building services to support complete property and project needs.' ),

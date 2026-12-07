@@ -11,7 +11,7 @@ $is_privacy = is_page( 'privacy-policy' );
 $eyebrow    = $is_privacy ? __( 'Your privacy matters', 'rivross-corporate' ) : __( 'Please read carefully', 'rivross-corporate' );
 $intro      = $is_privacy
 	? __( 'How RIVROSS collects, uses and protects information submitted through this website.', 'rivross-corporate' )
-	: __( 'The terms that apply when you use the RIVROSS Company Limited website and contact our team.', 'rivross-corporate' );
+	: __( 'The terms that apply when you use the RIVROSS GROUP website and contact our team.', 'rivross-corporate' );
 ?>
 
 <main class="legal-page">

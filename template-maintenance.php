@@ -17,7 +17,7 @@ $status_label = 'coming-soon' === $variant
 	? rivross_maintenance_text( 'rivross_maintenance_cs_status', 'Coming Soon' )
 	: rivross_maintenance_text( 'rivross_maintenance_uc_status', 'Under Construction' );
 $uc = array(
-	'eyebrow'        => rivross_maintenance_text( 'rivross_maintenance_uc_eyebrow', 'RIVROSS Company Limited' ),
+	'eyebrow'        => rivross_maintenance_text( 'rivross_maintenance_uc_eyebrow', 'RIVROSS GROUP' ),
 	'heading_1'       => rivross_maintenance_text( 'rivross_maintenance_uc_heading_1', 'Under' ),
 	'heading_2'       => rivross_maintenance_text( 'rivross_maintenance_uc_heading_2', 'Construction' ),
 	'description'    => rivross_maintenance_text( 'rivross_maintenance_uc_description', 'We’re building something exceptional. Our new website is coming soon. Please check back shortly.' ),

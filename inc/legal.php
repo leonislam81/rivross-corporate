@@ -17,7 +17,7 @@ function rivross_seed_legal_pages() {
 	$pages = array(
 		'terms-and-conditions' => array(
 			'title'   => __( 'Terms & Conditions', 'rivross-corporate' ),
-			'content' => '<p>These Terms &amp; Conditions govern your use of the RIVROSS Company Limited website. By accessing this website, you agree to follow these terms.</p>'
+			'content' => '<p>These Terms &amp; Conditions govern your use of the RIVROSS GROUP website. By accessing this website, you agree to follow these terms.</p>'
 				. '<h2>Use of this website</h2><p>Website content is provided for general information about RIVROSS, its business verticals, projects, services and opportunities. You may use the information for lawful personal or business purposes.</p>'
 				. '<h2>Business and property information</h2><p>Property, project, pricing, availability and service information may change as projects progress. Please contact our team to confirm current details before making a decision.</p>'
 				. '<h2>Inquiries and communications</h2><p>Submitting an inquiry does not create a contract, reservation or agency relationship. Our team will respond based on the information you provide.</p>'
@@ -28,7 +28,7 @@ function rivross_seed_legal_pages() {
 		),
 		'privacy-policy'        => array(
 			'title'   => __( 'Privacy Policy', 'rivross-corporate' ),
-			'content' => '<p>RIVROSS Company Limited respects your privacy. This policy explains what information we collect through this website and how we use it.</p>'
+			'content' => '<p>RIVROSS GROUP respects your privacy. This policy explains what information we collect through this website and how we use it.</p>'
 				. '<h2>Information we collect</h2><p>When you contact us, we may collect your name, email address, phone number, company details and the information included in your message.</p>'
 				. '<h2>How we use information</h2><p>We use submitted information to respond to inquiries, provide requested details, improve our services and maintain website security.</p>'
 				. '<h2>Cookies and analytics</h2><p>The website may use essential cookies and anonymous analytics to keep pages working and understand how visitors use the site. You can manage cookies through your browser settings.</p>'
