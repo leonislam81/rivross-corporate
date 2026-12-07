@@ -521,7 +521,7 @@ function rivross_customize_register( $wp_customize ) {
 		'rivross_home_businesses',
 		array(
 			'title'       => __( 'Home — Business Verticals', 'rivross-corporate' ),
-			'description' => __( 'Edit the three business cards, including their images, icons, copy and links.', 'rivross-corporate' ),
+			'description' => __( 'Edit the Real Estate and Travel & Tourism cards shown on the homepage, including their images, icons, copy and links.', 'rivross-corporate' ),
 			'panel'       => 'rivross_theme_settings',
 			'priority'    => 20,
 		)
@@ -533,7 +533,6 @@ function rivross_customize_register( $wp_customize ) {
 	$business_defaults = array(
 		array( 'business-real-estate.png', 'building', 'Real Estate', 'Property development, sales, investment opportunities and project marketing.', 'Explore Real Estate', home_url( '/real-estate/' ) ),
 		array( 'business-travel.png', 'plane', 'Travel & Tourism', 'Air ticketing, hotel booking, tour packages, Hajj & Umrah and corporate travel services.', 'Explore Travel', home_url( '/travel-tourism/' ) ),
-		array( 'business-tea.png', 'leaf', 'Tea Business', 'Tea supply, wholesale, distribution and supply across Bangladesh.', 'Explore Tea Business', home_url( '/tea-business/' ) ),
 	);
 
 	foreach ( $business_defaults as $index => $business ) {

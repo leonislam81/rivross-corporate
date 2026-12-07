@@ -13,7 +13,7 @@
 			<div class="footer-cta__copy">
 				<span class="rivross-eyebrow"><?php echo esc_html( get_theme_mod( 'rivross_footer_cta_eyebrow', __( 'Connect with RIVROSS', 'rivross-corporate' ) ) ); ?></span>
 				<h2><?php echo esc_html( get_theme_mod( 'rivross_footer_cta_title', __( 'Looking for a business opportunity or professional service?', 'rivross-corporate' ) ) ); ?></h2>
-				<p><?php echo esc_html( get_theme_mod( 'rivross_footer_cta_description', __( 'Connect with RIVROSS Company Limited today.', 'rivross-corporate' ) ) ); ?></p>
+				<p><?php echo esc_html( get_theme_mod( 'rivross_footer_cta_description', __( 'Connect with RIVROSS GROUP today.', 'rivross-corporate' ) ) ); ?></p>
 			</div>
 			<div class="footer-cta__actions">
 				<a class="rivross-button" href="<?php echo esc_url( rivross_theme_link( get_theme_mod( 'rivross_footer_cta_primary_url', '#contact' ) ) ); ?>"><?php echo esc_html( get_theme_mod( 'rivross_footer_cta_primary_label', __( 'Send an Inquiry', 'rivross-corporate' ) ) ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
@@ -31,11 +31,22 @@
 					<p class="footer-brand__tagline"><?php echo esc_html( get_bloginfo( 'description' ) ); ?></p>
 				<?php endif; ?>
 				<p><?php echo esc_html( get_theme_mod( 'rivross_footer_description', __( 'A diversified business organization committed to delivering value through multiple sectors and creating opportunities for everyone.', 'rivross-corporate' ) ) ); ?></p>
-				<div class="footer-socials" aria-label="<?php esc_attr_e( 'Social media links', 'rivross-corporate' ); ?>">
-					<?php foreach ( array( 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'instagram' => 'Instagram' ) as $icon => $label ) : ?>
-						<a href="<?php echo esc_url( get_theme_mod( 'rivross_social_' . $icon, '#' ) ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php echo rivross_icon( $icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-					<?php endforeach; ?>
-				</div>
+				<?php
+				$footer_socials = array();
+				foreach ( array( 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'instagram' => 'Instagram' ) as $icon => $label ) {
+					$url = trim( (string) get_theme_mod( 'rivross_social_' . $icon, '' ) );
+					if ( '' !== $url && '#' !== $url ) {
+						$footer_socials[ $icon ] = array( 'label' => $label, 'url' => $url );
+					}
+				}
+				if ( ! empty( $footer_socials ) ) :
+					?>
+					<div class="footer-socials" aria-label="<?php esc_attr_e( 'Social media links', 'rivross-corporate' ); ?>">
+						<?php foreach ( $footer_socials as $icon => $social ) : ?>
+							<a href="<?php echo esc_url( $social['url'] ); ?>" aria-label="<?php echo esc_attr( $social['label'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo rivross_icon( $icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
 			</div>
 
 			<div class="footer-column footer-quick-links">
@@ -49,7 +60,10 @@
 				<h3><?php echo esc_html( get_theme_mod( 'rivross_footer_businesses_title', __( 'Our Businesses', 'rivross-corporate' ) ) ); ?></h3>
 				<ul class="footer-links">
 					<?php
-					$footer_business_defaults = array( array( 'Real Estate', home_url( '/real-estate/' ) ) );
+					$footer_business_defaults = array(
+						array( 'Real Estate', home_url( '/real-estate/' ) ),
+						array( 'Travel & Tourism', home_url( '/travel-tourism/' ) ),
+					);
 					foreach ( $footer_business_defaults as $index => $business ) :
 						$number = $index + 1;
 						$label  = get_theme_mod( 'rivross_footer_business_' . $number . '_label', $business[0] );
@@ -84,7 +98,7 @@
 
 	<div class="footer-bottom">
 		<div class="rivross-container rivross-container--wide footer-bottom__inner">
-			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( get_theme_mod( 'rivross_footer_copyright', __( 'RIVROSS Company Limited. All Rights Reserved.', 'rivross-corporate' ) ) ); ?></span>
+			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( get_theme_mod( 'rivross_footer_copyright', __( 'RIVROSS GROUP. All Rights Reserved.', 'rivross-corporate' ) ) ); ?></span>
 			<span class="footer-bottom__developer"><?php esc_html_e( 'Designed & Developed by', 'rivross-corporate' ); ?> <a href="https://leonislam.com/" target="_blank" rel="noopener noreferrer">Leon Islam</a></span>
 		</div>
 	</div>

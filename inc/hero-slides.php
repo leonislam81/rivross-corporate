@@ -185,10 +185,10 @@ function rivross_seed_default_hero_slides() {
 	$slides = array(
 		array(
 			'title'           => 'Building Businesses — Slide 1',
-			'kicker'          => get_theme_mod( 'rivross_home_hero_kicker', __( 'RIVROSS Company Limited', 'rivross-corporate' ) ),
+			'kicker'          => get_theme_mod( 'rivross_home_hero_kicker', __( 'RIVROSS GROUP', 'rivross-corporate' ) ),
 			'line_1'          => get_theme_mod( 'rivross_home_hero_line_1', __( 'Building Businesses.', 'rivross-corporate' ) ),
 			'line_2'          => get_theme_mod( 'rivross_home_hero_line_2', __( 'Creating Opportunities.', 'rivross-corporate' ) ),
-			'description'     => get_theme_mod( 'rivross_home_hero_description', __( 'RIVROSS Company Limited is a diversified business organization operating across Real Estate, Travel & Tourism, Tea Business and future business ventures.', 'rivross-corporate' ) ),
+			'description'     => get_theme_mod( 'rivross_home_hero_description', __( 'RIVROSS GROUP is a diversified business organization operating across Real Estate, Travel & Tourism, Tea Business and future business ventures.', 'rivross-corporate' ) ),
 			'primary_label'   => get_theme_mod( 'rivross_home_hero_primary_label', __( 'Explore Our Businesses', 'rivross-corporate' ) ),
 			'primary_url'     => get_theme_mod( 'rivross_home_hero_primary_url', '#businesses' ),
 			'secondary_label' => get_theme_mod( 'rivross_home_hero_secondary_label', __( 'Contact Us', 'rivross-corporate' ) ),
@@ -197,7 +197,7 @@ function rivross_seed_default_hero_slides() {
 		),
 		array(
 			'title'           => 'One Vision — Slide 2',
-			'kicker'          => 'RIVROSS Company Limited',
+			'kicker'          => 'RIVROSS GROUP',
 			'line_1'          => 'ONE VISION.',
 			'line_2'          => 'MULTIPLE BUSINESSES.',
 			'description'     => 'A growing business portfolio creating value across Real Estate, Travel & Tourism, Tea Business and future ventures.',
@@ -209,7 +209,7 @@ function rivross_seed_default_hero_slides() {
 		),
 		array(
 			'title'           => 'Create Opportunities — Slide 3',
-			'kicker'          => 'RIVROSS Company Limited',
+			'kicker'          => 'RIVROSS GROUP',
 			'line_1'          => 'CREATE OPPORTUNITIES.',
 			'line_2'          => 'GROW WITH CONFIDENCE.',
 			'description'     => 'Partner with a professional team for dependable service, long-term relationships and sustainable growth.',

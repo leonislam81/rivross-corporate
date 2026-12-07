@@ -34,10 +34,13 @@ $about_visit        = get_theme_mod( 'rivross_contact_visit_address', get_theme_
 $about_map_url      = get_theme_mod( 'rivross_contact_map_url', 'https://maps.google.com/?q=Mirpur+DOHS%2C+Avenue+3%2C+Road+No.+10%2C+House+No.+178%2C+Dhaka%2C+Bangladesh' );
 $about_socials      = array();
 foreach ( array( 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube', 'instagram' => 'Instagram' ) as $social_key => $social_label ) {
-	$about_socials[ $social_key ] = array(
-		'label' => $social_label,
-		'url'   => get_theme_mod( 'rivross_social_' . $social_key, '#' ),
-	);
+	$social_url = trim( (string) get_theme_mod( 'rivross_social_' . $social_key, '' ) );
+	if ( '' !== $social_url && '#' !== $social_url ) {
+		$about_socials[ $social_key ] = array(
+			'label' => $social_label,
+			'url'   => $social_url,
+		);
+	}
 }
 
 $about_expertise = array(
@@ -145,14 +148,16 @@ $dynamic_leaders         = $dynamic_leaders_enabled && function_exists( 'rivross
 			</a>
 		</div>
 
-		<div class="about-contact-panel__socials">
-			<span><?php esc_html_e( 'Our Companies · Connect with RIVROSS', 'rivross-corporate' ); ?></span>
-			<div>
-				<?php foreach ( $about_socials as $social_key => $social ) : ?>
-					<a href="<?php echo esc_url( $social['url'] ); ?>" aria-label="<?php echo esc_attr( $social['label'] ); ?>"<?php echo '#' !== $social['url'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo rivross_icon( $social_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-				<?php endforeach; ?>
+		<?php if ( ! empty( $about_socials ) ) : ?>
+			<div class="about-contact-panel__socials">
+				<span><?php esc_html_e( 'Connect with RIVROSS', 'rivross-corporate' ); ?></span>
+				<div>
+					<?php foreach ( $about_socials as $social_key => $social ) : ?>
+						<a href="<?php echo esc_url( $social['url'] ); ?>" aria-label="<?php echo esc_attr( $social['label'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo rivross_icon( $social_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<?php endforeach; ?>
+				</div>
 			</div>
-		</div>
+		<?php endif; ?>
 	</div>
 </section>
 
