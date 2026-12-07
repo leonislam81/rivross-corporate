@@ -27,6 +27,16 @@ $businesses = array(
 		'button'   => 'Explore Real Estate',
 		'url'      => home_url( '/real-estate/' ),
 	),
+	array(
+		'settings' => 2,
+		'image'    => 'business-travel.png',
+		'icon'     => 'plane',
+		'title'    => 'Travel & Tourism',
+		'description' => 'We offer comprehensive travel solutions and unforgettable experiences around the world with reliability and care.',
+		'features' => array( 'Air Ticketing', 'Hotel Booking', 'Tour Packages', 'Hajj & Umrah', 'Corporate Travel' ),
+		'button'   => 'Explore Travel & Tourism',
+		'url'      => home_url( '/travel-tourism/' ),
+	),
 );
 
 $stats = array(
@@ -67,7 +77,7 @@ $cta_url         = get_theme_mod( 'rivross_companies_cta_button_url', '#contact'
 				<p><?php echo esc_html( get_theme_mod( 'rivross_companies_intro_description', __( 'Our diverse business portfolio allows us to create value across industries and deliver sustainable growth for our clients, partners and communities.', 'rivross-corporate' ) ) ); ?></p>
 			</div>
 
-			<div class="companies-business-grid companies-business-grid--single">
+			<div class="companies-business-grid companies-business-grid--pair">
 				<?php foreach ( $businesses as $index => $business ) : $display_number = $index + 1; $number = $business['settings']; ?>
 					<?php
 					$image       = get_theme_mod( 'rivross_companies_business_' . $number . '_image', $image_uri . $business['image'] );

@@ -206,13 +206,14 @@
 /* About */
 .home-about {
   background: #ffffff;
+  padding-bottom: clamp(1.5rem, 3vw, 2rem);
 }
 
 .home-about__grid {
   display: grid;
   grid-template-columns: minmax(250px, 1.05fr) minmax(0, 2.1fr);
   gap: clamp(1.5rem, 3vw, 2.75rem);
-  align-items: start;
+  align-items: stretch;
 }
 
 .home-about__intro {
@@ -1063,6 +1064,7 @@
 
 .leadership-carousel__viewport {
   overflow: hidden;
+  padding-bottom: 2px;
   touch-action: pan-y;
 }
 
@@ -1075,6 +1077,7 @@
 }
 
 .leadership-carousel__slide {
+  box-sizing: border-box;
   flex: 0 0 calc((100% - ((var(--rivross-carousel-per-view) - 1) * 0.55rem)) / var(--rivross-carousel-per-view));
   min-width: 0;
 }
@@ -1130,14 +1133,18 @@
   text-align: center;
 }
 
-.leader-card { text-align: center; }
+.leader-card {
+  border-color: #c4ceda;
+  border-radius: var(--rivross-radius-sm);
+  text-align: center;
+}
 .leader-card img {
   height: auto;
   aspect-ratio: 4 / 5;
   object-position: center top;
 }
-.leader-card h3 { margin: 0.65rem 0 0.25rem; font-size: 0.66rem; }
-.leader-card p { margin: 0 0.4rem 0.65rem; color: var(--rivross-color-muted); font-size: 0.58rem; line-height: 1.35; }
+.leader-card h3 { margin: 0.65rem 0 0.25rem; font-size: 12px; }
+.leader-card p { margin: 0 0.4rem 0.65rem; color: var(--rivross-color-muted); font-size: 12px; line-height: 1.35; }
 .leader-card .rivross-leader-socials {
   justify-content: center;
   flex-wrap: wrap;
@@ -1224,8 +1231,8 @@
 
   /* Keep the responsive leadership cards compact while preserving a clear portrait crop. */
   .leader-card img { aspect-ratio: 4 / 5; }
-  .leader-card h3 { margin: 0.5rem 0 0.2rem; font-size: 0.64rem; }
-  .leader-card p { margin: 0 0.25rem 0.55rem; font-size: 0.56rem; line-height: 1.3; }
+  .leader-card h3 { margin: 0.5rem 0 0.2rem; font-size: 12px; }
+  .leader-card p { margin: 0 0.25rem 0.55rem; font-size: 12px; line-height: 1.3; }
   .leader-card .rivross-leader-socials { margin-bottom: 0.55rem; }
 }
 

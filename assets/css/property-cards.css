@@ -1,0 +1,194 @@
+/* Shared property cards for the homepage and Real Estate listing. */
+.estate-card {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--rivross-color-line);
+	border-radius: 12px;
+	background: var(--rivross-color-white);
+	box-shadow: 0 5px 15px rgba(6, 26, 54, .055);
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.estate-card:focus-within,
+.estate-card:hover {
+	border-color: #bdc9d8;
+	box-shadow: 0 10px 24px rgba(6, 26, 54, .10);
+}
+
+.estate-card__media {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 1.65;
+	background: var(--rivross-color-surface);
+}
+
+.estate-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 30%;
+	transition: transform .35s ease;
+}
+
+.estate-card__media:hover img { transform: scale(1.035); }
+
+.estate-card__body {
+	display: flex;
+	min-width: 0;
+	flex: 1;
+	flex-direction: column;
+	padding: 1rem;
+	overflow-wrap: anywhere;
+}
+
+.estate-card__labels {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .35rem .6rem;
+	margin-bottom: .62rem;
+	font-size: .65rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.estate-card__type {
+	padding: .26rem .5rem;
+	border-radius: 4px;
+	background: #f6edd8;
+	color: #6f4b0c;
+}
+
+.estate-card__status {
+	display: inline-flex;
+	align-items: center;
+	gap: .33rem;
+	color: var(--rivross-color-navy-2);
+}
+
+.estate-card__status::before {
+	width: .4rem;
+	height: .4rem;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	background: var(--rivross-color-gold);
+	content: "";
+}
+
+.estate-card .estate-card__title {
+	margin: 0;
+	color: var(--rivross-color-navy);
+	font-family: var(--rivross-font-body);
+	font-size: clamp(1rem, 1.15vw, 1.18rem);
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.estate-card__title a { color: inherit; }
+.estate-card__title a:hover { text-decoration: underline; text-underline-offset: .15em; }
+
+.estate-card__location,
+.estate-card__specs li {
+	display: flex;
+	align-items: baseline;
+	gap: .36rem;
+	color: var(--rivross-color-muted);
+	font-size: .75rem;
+	line-height: 1.5;
+}
+
+.estate-card .estate-card__location { margin: .35rem 0 0; }
+
+.estate-card__location .rivross-icon,
+.estate-card__specs .rivross-icon {
+	width: .8rem;
+	height: .8rem;
+	flex: 0 0 auto;
+	align-self: flex-start;
+	margin-top: .15rem;
+	color: #956813;
+}
+
+.estate-card__specs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .32rem .72rem;
+	margin: .78rem 0 0;
+	padding: .55rem .65rem;
+	border-radius: 6px;
+	background: var(--rivross-color-surface);
+	list-style: none;
+}
+
+.estate-card__specs li { min-width: 0; }
+
+.estate-card__footer {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	margin-top: .85rem;
+	padding-top: .75rem;
+	border-top: 1px solid var(--rivross-color-line);
+}
+
+.estate-card__price {
+	display: block;
+	margin: 0;
+	color: var(--rivross-color-navy);
+	font-size: .93rem;
+	line-height: 1.4;
+}
+
+.estate-card__price-note {
+	display: block;
+	margin-top: .24rem;
+	color: var(--rivross-color-muted);
+	font-size: .67rem;
+	line-height: 1.45;
+}
+
+.estate-card__cta {
+	display: inline-flex;
+	min-height: 38px;
+	align-items: center;
+	align-self: flex-end;
+	gap: .38rem;
+	padding: 0 .15rem;
+	padding-top: .25rem;
+	margin-top: auto;
+	color: var(--rivross-color-navy);
+	font-size: .74rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.estate-card__cta .rivross-icon {
+	width: .94rem;
+	height: .94rem;
+	flex: 0 0 auto;
+	color: #956813;
+}
+
+.estate-card__cta:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.estate-card__media:focus-visible,
+.estate-card__cta:focus-visible {
+	outline: 2px solid var(--rivross-color-navy);
+	outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+	.estate-card__cta { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.estate-card, .estate-card__media img { transition: none; }
+	.estate-card__media:hover img { transform: none; }
+}

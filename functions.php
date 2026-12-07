@@ -18,6 +18,7 @@ require_once get_template_directory() . '/inc/hero-slides.php';
 require_once get_template_directory() . '/inc/events.php';
 require_once get_template_directory() . '/inc/news-single.php';
 require_once get_template_directory() . '/inc/properties.php';
+require_once get_template_directory() . '/inc/chandralata.php';
 require_once get_template_directory() . '/inc/projects.php';
 require_once get_template_directory() . '/inc/services.php';
 require_once get_template_directory() . '/inc/travel.php';
@@ -395,6 +396,16 @@ function rivross_enqueue_assets() {
 			array(),
 			file_exists( $events_script ) ? filemtime( $events_script ) : RIVROSS_THEME_VERSION,
 			true
+		);
+	}
+
+	if ( is_front_page() || is_page_template( 'page-home.php' ) || is_page( 'real-estate' ) || is_page_template( 'page-real-estate.php' ) ) {
+		$property_cards_style = '/assets/css/property-cards.css';
+		wp_enqueue_style(
+			'rivross-property-cards',
+			get_theme_file_uri( $property_cards_style ),
+			array( 'rivross-header-footer' ),
+			filemtime( get_theme_file_path( $property_cards_style ) )
 		);
 	}
 

@@ -124,6 +124,38 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 	</div>
 </section>
 
+<?php get_template_part( 'template-parts/chandralata-home' ); ?>
+
+<section class="home-why home-section">
+	<div class="rivross-container rivross-container--wide">
+		<div class="home-section__heading home-section__heading--dark">
+			<span class="rivross-eyebrow"><?php echo esc_html( get_theme_mod( 'rivross_home_why_eyebrow', __( 'Why Choose RIVROSS?', 'rivross-corporate' ) ) ); ?></span>
+		</div>
+		<div class="why-grid">
+			<?php
+			$why_items = array(
+				array( 'award', 'Professional Management' ),
+				array( 'gear', 'Quality Services' ),
+				array( 'shield', 'Customer Satisfaction' ),
+				array( 'headset', 'Reliable Support' ),
+				array( 'sprout', 'Sustainable Growth' ),
+			);
+			foreach ( $why_items as $index => $why_item ) :
+				$number        = $index + 1;
+				$why_item[0]   = get_theme_mod( 'rivross_home_why_' . $number . '_icon', $why_item[0] );
+				$why_item[1]   = get_theme_mod( 'rivross_home_why_' . $number . '_label', $why_item[1] );
+				?>
+				<div class="why-item">
+					<?php echo rivross_icon( rivross_sanitize_icon_choice( $why_item[0] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<span><?php echo esc_html( $why_item[1] ); ?></span>
+				</div>
+				<?php
+			endforeach;
+			?>
+		</div>
+	</div>
+</section>
+
 <section id="businesses" class="home-businesses home-businesses--real-estate home-section home-section--surface">
 	<div class="rivross-container rivross-container--wide">
 		<div class="business-grid business-grid--paired">
@@ -237,36 +269,6 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 	</div>
 </section>
 
-<section class="home-why home-section">
-	<div class="rivross-container rivross-container--wide">
-		<div class="home-section__heading home-section__heading--dark">
-			<span class="rivross-eyebrow"><?php echo esc_html( get_theme_mod( 'rivross_home_why_eyebrow', __( 'Why Choose RIVROSS?', 'rivross-corporate' ) ) ); ?></span>
-		</div>
-		<div class="why-grid">
-			<?php
-			$why_items = array(
-				array( 'award', 'Professional Management' ),
-				array( 'gear', 'Quality Services' ),
-				array( 'shield', 'Customer Satisfaction' ),
-				array( 'headset', 'Reliable Support' ),
-				array( 'sprout', 'Sustainable Growth' ),
-			);
-			foreach ( $why_items as $index => $why_item ) :
-				$number        = $index + 1;
-				$why_item[0]   = get_theme_mod( 'rivross_home_why_' . $number . '_icon', $why_item[0] );
-				$why_item[1]   = get_theme_mod( 'rivross_home_why_' . $number . '_label', $why_item[1] );
-				?>
-				<div class="why-item">
-					<?php echo rivross_icon( rivross_sanitize_icon_choice( $why_item[0] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<span><?php echo esc_html( $why_item[1] ); ?></span>
-				</div>
-				<?php
-			endforeach;
-			?>
-		</div>
-	</div>
-</section>
-
 <section id="properties" class="home-showcase home-section">
 	<div class="rivross-container rivross-container--wide showcase-grid">
 		<div class="showcase-panel">
@@ -284,25 +286,9 @@ $about_button_url    = get_theme_mod( 'rivross_home_about_button_url', '#about' 
 					)
 				);
 				if ( ! empty( $property_posts ) && function_exists( 'rivross_property_meta' ) ) :
-					foreach ( $property_posts as $property_post ) :
-						$property_id = $property_post->ID;
-						$property_terms = get_the_terms( $property_id, 'rivross_property_type' );
-						$property_type = ! empty( $property_terms ) && ! is_wp_error( $property_terms ) ? $property_terms[0]->name : rivross_property_meta( $property_id, 'type', __( 'Property', 'rivross-corporate' ) );
-						$property_url  = get_permalink( $property_id );
-						$property_status = rivross_property_meta( $property_id, 'status' );
-						$property_size = rivross_property_meta( $property_id, 'size' );
-						$property_bedrooms = rivross_property_meta( $property_id, 'bedrooms' );
-						$property_image_label = rivross_property_meta( $property_id, 'image_type', "Artist's Impression" );
-						$property_price_basis = rivross_property_meta( $property_id, 'price_basis' );
-						if ( in_array( strtolower( trim( (string) $property_bedrooms ) ), array( '', 'n/a', 'na', '-' ), true ) ) { $property_bedrooms = ''; }
-						if ( 'Not stated' === $property_status ) { $property_status = ''; }
-						?>
-						<article class="property-card property-card--featured">
-							<a class="property-card__image-link" href="<?php echo esc_url( $property_url ); ?>"><img src="<?php echo esc_url( rivross_property_image_url( $property_id ) ); ?>" alt="<?php echo esc_attr( get_the_title( $property_id ) . ' — ' . $property_image_label ); ?>" loading="lazy"><span class="property-card__image-shade" aria-hidden="true"></span><span class="property-card__tag"><?php echo esc_html( $property_type ); ?></span><?php if ( $property_status ) : ?><span class="property-card__status"><?php echo esc_html( $property_status ); ?></span><?php endif; ?></a>
-							<div class="property-card__body"><h3><a href="<?php echo esc_url( $property_url ); ?>"><?php echo esc_html( get_the_title( $property_id ) ); ?></a></h3><p><?php echo rivross_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( rivross_property_meta( $property_id, 'location' ) ); ?></p><?php if ( $property_size || $property_bedrooms ) : ?><div class="property-card__specs"><?php if ( $property_size ) : ?><span><?php echo rivross_icon( 'ruler' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $property_size ); ?></span><?php endif; ?><?php if ( $property_bedrooms ) : ?><span><?php echo rivross_icon( 'bed' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $property_bedrooms ); ?> beds</span><?php endif; ?></div><?php endif; ?><div class="property-card__footer"><strong><?php echo esc_html( rivross_property_meta( $property_id, 'price' ) ); ?></strong><?php if ( $property_price_basis ) : ?><small class="property-card__price-note"><?php echo esc_html( $property_price_basis ); ?></small><?php endif; ?><a class="property-card__cta" href="<?php echo esc_url( $property_url ); ?>"><?php esc_html_e( 'View Details', 'rivross-corporate' ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div></div>
-						</article>
-						<?php
-					endforeach;
+					foreach ( $property_posts as $property_post ) {
+						get_template_part( 'template-parts/property-card', null, array( 'property_id' => $property_post->ID, 'featured' => true ) );
+					}
 				else :
 					?><div class="property-empty"><p><?php esc_html_e( 'New property listings will appear here soon.', 'rivross-corporate' ); ?></p><a href="<?php echo esc_url( home_url( '/real-estate/' ) ); ?>"><?php esc_html_e( 'View all properties', 'rivross-corporate' ); ?> <?php echo rivross_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div><?php
 				endif;
